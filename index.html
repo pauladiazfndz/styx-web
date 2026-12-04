@@ -8,6 +8,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
+    html { scroll-behavior: smooth; }
     body { font-family: 'Inter', sans-serif; background-color: #07090e; color: #e2e8f0; }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .glass { background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(56, 189, 248, 0.15); }
@@ -17,17 +18,21 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-cyan-500 selection:text-black">
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR PÚBLICA -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
+      <a href="#" class="flex items-center gap-3">
         <div class="w-3 h-3 rounded-full bg-cyan-400 animate-pulse"></div>
         <span class="mono font-bold text-lg tracking-wider text-white">STYX GUARD <span class="text-cyan-400">// PRO</span></span>
-      </div>
+      </a>
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
-        <button id="nav-planes-btn" onclick="mostrarPlanesManual()" class="hover:text-cyan-400 transition">Planes y Precios</button>
-        <a href="#panel-section" id="nav-panel-link" class="hidden hover:text-cyan-400 transition">Mi Panel</a>
+        <a href="#como-funciona" class="hover:text-cyan-400 transition">Cómo funciona</a>
+        <a href="#planes-section" class="hover:text-cyan-400 transition">Planes y Precios</a>
+        <button onclick="abrirPanelComprador()" class="hover:text-cyan-400 transition flex items-center gap-1.5">
+          <span>Panel de Comprador</span>
+          <span id="nav-lock-icon" class="text-xs text-amber-400">🔒</span>
+        </button>
       </nav>
 
       <!-- ZONA USUARIO DISCORD -->
@@ -40,32 +45,17 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 w-full space-y-14">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 w-full space-y-16">
 
-    <!-- HERO / PORTADA COMERCIAL (Se oculta automáticamente si licencia_activa = true) -->
-    <section id="hero-section" class="text-center max-w-3xl mx-auto space-y-6 pt-4">
-      <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs mono">
-        SISTEMA FORENSE EN RAM // SIN INSTALACIÓN EN EL JUGADOR
+    <!-- ========================================================= -->
+    <!-- PANEL DE COMPRADOR (ÚNICA SECCIÓN OCULTA SIN INICIAR SESIÓN) -->
+    <!-- ========================================================= -->
+    <section id="panel-comprador" class="hidden space-y-8 border-b border-slate-800/80 pb-14">
+      <div class="flex items-center justify-between">
+        <span class="text-xs mono uppercase tracking-widest text-cyan-400">// PANEL DE COMPRADOR</span>
       </div>
-      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-        Audita jugadores sospechosos en <span class="text-cyan-400">30 segundos</span> con un PIN único.
-      </h1>
-      <p class="text-slate-400 text-base sm:text-lg">
-        Genera un código de un solo uso desde tu panel, pásaselo al jugador y recibe el análisis completo de memoria, procesos y rastros directamente en tu web.
-      </p>
-      <div id="hero-cta-buttons" class="flex flex-wrap justify-center gap-4 pt-2">
-        <button onclick="loginConDiscord()" class="discord-btn text-white font-semibold px-6 py-3 rounded-xl flex items-center gap-2 shadow-lg">
-          Conectar mi Discord
-        </button>
-        <a href="#planes-section" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold border border-slate-700 transition">
-          Ver Planes
-        </a>
-      </div>
-    </section>
 
-    <!-- PANEL DEL CLIENTE (Se abre directamente al iniciar sesión con Discord) -->
-    <section id="panel-section" class="hidden space-y-8">
-      <!-- Barra superior de cuenta vinculada -->
+      <!-- Barra de cuenta Discord vinculada -->
       <div class="glass rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div class="flex items-center gap-4">
           <img id="user-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" alt="Avatar" class="w-12 h-12 rounded-full border border-cyan-500/40">
@@ -79,25 +69,20 @@
             <p id="user-email" class="text-sm text-slate-400 mono">correo@discord.com</p>
           </div>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-ver-planes-panel" onclick="mostrarPlanesManual()" class="hidden text-xs mono text-cyan-400 hover:text-cyan-300 border border-cyan-500/30 px-3 py-2 rounded-lg transition">
-            Ampliar / Renovar Plan
-          </button>
-          <button onclick="cerrarSesion()" class="text-xs mono text-slate-400 hover:text-red-400 border border-slate-700 px-3 py-2 rounded-lg transition">
-            Cerrar sesión
-          </button>
-        </div>
+        <button onclick="cerrarSesion()" class="text-xs mono text-slate-400 hover:text-red-400 border border-slate-700 px-3 py-2 rounded-lg transition">
+          Cerrar sesión
+        </button>
       </div>
 
-      <!-- AVISO SI NO TIENE LICENCIA ACTIVA -->
+      <!-- Aviso si aún no tiene licencia activa -->
       <div id="no-license-box" class="hidden glass border-amber-500/40 rounded-2xl p-6 text-center space-y-3">
-        <h3 class="text-xl font-bold text-amber-300">Cuenta de Discord vinculada — Pendiente de activar licencia</h3>
+        <h3 class="text-xl font-bold text-amber-300">Aún no tienes una licencia activa en esta cuenta</h3>
         <p class="text-slate-300 text-sm max-w-xl mx-auto">
-          Elige un plan abajo. Al completar el pago vinculado a tu correo <span id="no-license-email" class="mono text-cyan-400"></span>, esta pantalla cambiará automáticamente al generador de PIN y al historial de escaneos.
+          Elige uno de los planes de abajo. Al completar el pago vinculado a <span id="no-license-email" class="mono text-cyan-400"></span>, se desbloquearán aquí el generador de PIN, la descarga del `.exe` y tus reportes.
         </p>
       </div>
 
-      <!-- WORKSPACE OPERATIVO (Se abre directo si licencia_activa = true) -->
+      <!-- Herramientas del comprador (Solo visibles con licencia_activa = true) -->
       <div id="active-tools" class="hidden space-y-8">
         <div class="grid md:grid-cols-2 gap-6">
           <!-- 1. Generador de PIN -->
@@ -127,7 +112,6 @@
               <p class="text-sm text-slate-400">Envía este ejecutable al jugador auditado. No requiere instalación y se cierra limpio al terminar.</p>
             </div>
             <div class="space-y-3">
-              <!-- Sustituye el href por el enlace directo a tu .exe (GitHub Releases, MEGA, Drive o Supabase Storage) -->
               <a id="download-exe-link" href="#descarga-exe" onclick="alert('Sustituye el enlace #descarga-exe por la URL directa de tu STYX_GUARD.exe (por ejemplo en GitHub Releases).')" class="block w-full text-center py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/30 text-cyan-300 font-bold transition">
                 ⬇ Descargar STYX_GUARD.exe (v1.0)
               </a>
@@ -163,11 +147,64 @@
       </div>
     </section>
 
-    <!-- SECCIÓN DE PLANES (Diario, Semanal, Mensual, Trimestral, Anual) -->
-    <section id="planes-section" class="space-y-8 pt-2">
+    <!-- ========================================================= -->
+    <!-- SECCIONES PÚBLICAS (VISIBLES SIN INICIAR SESIÓN)          -->
+    <!-- ========================================================= -->
+
+    <!-- HERO / PORTADA -->
+    <section id="hero-section" class="text-center max-w-3xl mx-auto space-y-6 pt-4">
+      <div class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs mono">
+        SISTEMA FORENSE EN RAM // SIN INSTALACIÓN EN EL JUGADOR
+      </div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+        Audita jugadores sospechosos en <span class="text-cyan-400">30 segundos</span> con un PIN único.
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg">
+        Genera un código de un solo uso desde tu panel de comprador, pásaselo al jugador y recibe el análisis completo de memoria, procesos y rastros directamente en tu web.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <a href="#planes-section" class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold transition shadow-lg shadow-cyan-500/20">
+          Ver Planes y Precios
+        </a>
+        <button onclick="abrirPanelComprador()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold border border-slate-700 transition">
+          Acceder al Panel de Comprador
+        </button>
+      </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA (PÚBLICO) -->
+    <section id="como-funciona" class="space-y-8">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-3xl font-extrabold text-white">Cómo funciona STYX GUARD</h2>
+        <p class="text-slate-400 text-sm">Diseñado para administradores de servidores que necesitan pruebas rápidas sin instalar drivers invasivos.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 space-y-3">
+          <span class="mono text-xs text-cyan-400 font-bold">PASO 01</span>
+          <h3 class="text-lg font-bold text-white">Genera un PIN desechable</h3>
+          <p class="text-sm text-slate-400">Desde tu Panel de Comprador creas un código único válido durante 15 minutos que se quema automáticamente tras su uso.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 space-y-3">
+          <span class="mono text-xs text-cyan-400 font-bold">PASO 02</span>
+          <h3 class="text-lg font-bold text-white">Ejecución limpia en RAM</h3>
+          <p class="text-sm text-slate-400">El jugador abre el ejecutable, introduce el PIN y el escáner audita procesos activos, inyecciones y tiempo de encendido del PC sin instalar nada.</p>
+        </div>
+
+        <div class="glass rounded-2xl p-6 space-y-3">
+          <span class="mono text-xs text-cyan-400 font-bold">PASO 03</span>
+          <h3 class="text-lg font-bold text-white">Veredicto inmediato en la nube</h3>
+          <p class="text-sm text-slate-400">El informe completo llega al instante a tu historial privado con el veredicto, nivel de alertas y el detalle técnico en JSON.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLANES DE ACCESO (PÚBLICO) -->
+    <section id="planes-section" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <h2 class="text-3xl font-extrabold text-white">Planes de Acceso</h2>
-        <p class="text-slate-400 text-sm">Selecciona un plan: si aún no has iniciado sesión, vincularemos primero tu cuenta de Discord automáticamente.</p>
+        <p class="text-slate-400 text-sm">Elige la duración que mejor encaje con tu servidor. Al pulsar un plan vincularemos tu cuenta de Discord para activar tu acceso.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -312,6 +349,14 @@
       if (error) alert('Error al conectar con Discord: ' + error.message);
     }
 
+    function abrirPanelComprador() {
+      if (!usuarioActual) {
+        loginConDiscord();
+        return;
+      }
+      document.getElementById('panel-comprador').scrollIntoView({ behavior: 'smooth' });
+    }
+
     async function cerrarSesion() {
       localStorage.removeItem('styx_plan_pendiente');
       await supabaseClient.auth.signOut();
@@ -321,16 +366,17 @@
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
         usuarioActual = session.user;
-        renderizarEstadoLogueado(session.user);
+        renderizarPanelComprador(session.user);
       }
     });
 
-    async function renderizarEstadoLogueado(user) {
+    async function renderizarPanelComprador(user) {
       const email = user.email;
       const nombre = user.user_metadata?.full_name || user.user_metadata?.name || email.split('@')[0];
       const avatar = user.user_metadata?.avatar_url || 'https://cdn.discordapp.com/embed/avatars/0.png';
 
-      // Actualizar cabecera
+      // Actualizar cabecera y desbloquear icono del Panel de Comprador
+      document.getElementById('nav-lock-icon').textContent = '🔓';
       document.getElementById('auth-header-area').innerHTML = `
         <div class="flex items-center gap-3">
           <img src="${avatar}" class="w-8 h-8 rounded-full border border-cyan-400">
@@ -338,10 +384,8 @@
         </div>
       `;
 
-      // Mostrar panel y datos del perfil
-      document.getElementById('nav-panel-link').classList.remove('hidden');
-      document.getElementById('hero-cta-buttons').classList.add('hidden');
-      document.getElementById('panel-section').classList.remove('hidden');
+      // Mostrar el Panel de Comprador (el resto de la web sigue visible debajo)
+      document.getElementById('panel-comprador').classList.remove('hidden');
       document.getElementById('user-avatar').src = avatar;
       document.getElementById('user-name').textContent = nombre;
       document.getElementById('user-email').textContent = email;
@@ -350,7 +394,7 @@
     }
 
     // ==========================================
-    // 3. CONSULTAR LICENCIA Y ABRIR WORKSPACE DIRECTO
+    // 3. CONSULTAR LICENCIA EN RENDER
     // ==========================================
     async function refrescarDatos() {
       if (!usuarioActual?.email) return;
@@ -361,16 +405,14 @@
         const res = await fetch(`${API_URL}/api/escaneos/${encodeURIComponent(usuarioActual.email)}`);
         const data = await res.json();
 
-        // CASO A: Usuario SIN licencia activa
+        // Sin licencia activa
         if (!res.ok || !data.usuario?.licencia_activa) {
           badge.textContent = 'SIN LICENCIA ACTIVA';
           badge.className = 'px-2.5 py-0.5 rounded-full text-xs mono font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30';
           document.getElementById('no-license-email').textContent = usuarioActual.email;
           document.getElementById('no-license-box').classList.remove('hidden');
           document.getElementById('active-tools').classList.add('hidden');
-          document.getElementById('planes-section').classList.remove('hidden');
 
-          // Si venía de pulsar un plan antes de iniciar sesión con Discord, continúa al pago automáticamente
           if (planPendiente) {
             localStorage.removeItem('styx_plan_pendiente');
             seleccionarPlan(planPendiente);
@@ -378,20 +420,13 @@
           return;
         }
 
-        // CASO B: Usuario CON licencia_activa = true
-        // Limpia cualquier plan pendiente, oculta portada comercial y planes, y abre directo el workspace
+        // Con licencia_activa = true
         localStorage.removeItem('styx_plan_pendiente');
-
         badge.textContent = 'LICENCIA ACTIVA';
         badge.className = 'px-2.5 py-0.5 rounded-full text-xs mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
 
-        document.getElementById('hero-section').classList.add('hidden');
-        document.getElementById('planes-section').classList.add('hidden');
         document.getElementById('no-license-box').classList.add('hidden');
         document.getElementById('active-tools').classList.remove('hidden');
-        document.getElementById('btn-ver-planes-panel').classList.remove('hidden');
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
 
         escaneosCache = data.escaneos || [];
         pintarTablaEscaneos(escaneosCache);
@@ -399,12 +434,6 @@
         badge.textContent = 'CONECTANDO API...';
         console.error(err);
       }
-    }
-
-    function mostrarPlanesManual() {
-      const planes = document.getElementById('planes-section');
-      planes.classList.remove('hidden');
-      planes.scrollIntoView({ behavior: 'smooth' });
     }
 
     function pintarTablaEscaneos(lista) {
@@ -479,11 +508,10 @@
     }
 
     // ==========================================
-    // 5. SELECCIÓN DE PLANES (CAPTURA DISCORD ANTES DE COBRAR)
+    // 5. SELECCIÓN DE PLANES
     // ==========================================
     function seleccionarPlan(plan) {
       if (!usuarioActual) {
-        // Guarda el plan elegido y redirige primero a Discord para capturar su email
         localStorage.setItem('styx_plan_pendiente', plan);
         loginConDiscord();
         return;
@@ -491,7 +519,7 @@
 
       const enlace = ENLACES_STRIPE[plan];
       if (!enlace) {
-        document.getElementById('panel-section').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('panel-comprador').scrollIntoView({ behavior: 'smooth' });
         alert(`Cuenta de Discord vinculada: ${usuarioActual.email}\nPlan seleccionado: ${plan.toUpperCase()}\n\nCuando pegues tus enlaces de Stripe en ENLACES_STRIPE.${plan}, este botón abrirá directamente el pago con este correo pre-rellenado.`);
         return;
       }
