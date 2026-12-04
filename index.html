@@ -38,26 +38,19 @@
       border-color: #22d3ee;
       color: #22d3ee;
     }
-    @keyframes scanline {
-      0% { transform: translateY(-100%); }
-      100% { transform: translateY(400%); }
-    }
-    .scan-bar {
-      animation: scanline 2.6s linear infinite;
-    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-cyan-400 selection:text-slate-950">
 
   <!-- NAVBAR PÚBLICA -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-3 group">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-3 group shrink-0">
         <div class="relative flex h-3 w-3">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
         </div>
-        <span class="mono font-extrabold text-lg tracking-wider text-white">STYX GUARD <span class="text-cyan-400">// PRO</span></span>
+        <span class="mono font-extrabold text-base sm:text-lg tracking-wider text-white">STYX GUARD <span class="text-cyan-400">// PRO</span></span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
@@ -71,12 +64,26 @@
         </button>
       </nav>
 
-      <!-- ZONA USUARIO DISCORD -->
-      <div id="auth-header-area">
-        <button onclick="loginConDiscord()" class="discord-btn text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-2">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
-          <span>Entrar con Discord</span>
+      <!-- ACCIONES DERECHA: CARRITO + DISCORD -->
+      <div class="flex items-center gap-2.5">
+        <!-- BOTÓN CARRITO DE COMPRA -->
+        <button onclick="abrirCarrito()" class="relative px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-200 hover:text-cyan-300 transition flex items-center gap-2" title="Abrir carrito de compra">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline text-xs mono font-semibold">Carrito</span>
+          <span id="cart-badge" class="hidden w-5 h-5 rounded-full bg-cyan-400 text-slate-950 text-[11px] font-extrabold mono flex items-center justify-center">
+            1
+          </span>
         </button>
+
+        <!-- ZONA USUARIO DISCORD -->
+        <div id="auth-header-area">
+          <button onclick="loginConDiscord()" class="discord-btn text-white text-xs sm:text-sm font-semibold px-3.5 sm:px-4 py-2 rounded-lg flex items-center gap-2">
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+            <span>Entrar con Discord</span>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -117,7 +124,7 @@
       <div id="no-license-box" class="hidden glass border-amber-500/40 rounded-2xl p-6 text-center space-y-3">
         <h3 class="text-xl font-bold text-amber-300">Aún no tienes una licencia activa en esta cuenta</h3>
         <p class="text-slate-300 text-sm max-w-xl mx-auto">
-          Elige uno de los planes de abajo. Al completar el pago vinculado a <span id="no-license-email" class="mono text-cyan-400"></span>, se desbloquearán aquí el generador de PIN, la descarga del `.exe` y tus reportes.
+          Añade un plan al carrito abajo. Al completar el pago vinculado a <span id="no-license-email" class="mono text-cyan-400"></span>, se desbloquearán aquí el generador de PIN, la descarga del `.exe` y tus reportes.
         </p>
       </div>
 
@@ -200,7 +207,7 @@
         </div>
 
         <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight leading-[1.12]">
-          Caza cheaters en <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">30 segundos</span> con un PIN único.
+          Caza cheaters en <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">minutos</span> con un PIN único.
         </h1>
 
         <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
@@ -209,8 +216,11 @@
 
         <!-- Botones principales -->
         <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#planes-section" class="px-6 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold transition shadow-lg shadow-cyan-500/25">
-            Ver Planes desde 2,99 €
+          <a href="#planes-section" class="px-6 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold transition shadow-lg shadow-cyan-500/25 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span>Comprar Licencia (desde 2,99 €)</span>
           </a>
           <button onclick="abrirPanelComprador()" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold border border-slate-700 transition flex items-center gap-2">
             <span>Panel de Comprador</span>
@@ -284,7 +294,7 @@
     <!-- MÉTRICAS RÁPIDAS -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
       <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
-        <div class="text-2xl sm:text-3xl font-black text-cyan-400 mono">&lt; 25s</div>
+        <div class="text-2xl sm:text-3xl font-black text-cyan-400 mono">&lt; 2 min</div>
         <div class="text-xs text-slate-400">Tiempo medio de auditoría</div>
       </div>
       <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
@@ -331,12 +341,12 @@
       </div>
     </section>
 
-    <!-- PLANES DE ACCESO (PÚBLICO) -->
+    <!-- PLANES DE ACCESO (CON BOTONES DE AÑADIR AL CARRITO) -->
     <section id="planes-section" class="space-y-8">
       <div class="text-center max-w-2xl mx-auto space-y-2">
         <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// LICENCIAS AUTOMÁTICAS</span>
         <h2 class="text-3xl font-extrabold text-white">Planes de Acceso</h2>
-        <p class="text-slate-400 text-sm">Elige la duración que mejor encaje con tu servidor. Al pulsar un plan vincularemos tu cuenta de Discord antes de pasar al pago.</p>
+        <p class="text-slate-400 text-sm">Añade el plan que prefieras a tu carrito y completa la compra vinculada a tu cuenta de Discord.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
@@ -352,8 +362,9 @@
               <li>✓ Activación inmediata</li>
             </ul>
           </div>
-          <button onclick="seleccionarPlan('diario')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-sm transition">
-            Elegir Diario
+          <button onclick="agregarAlCarrito('diario')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            <span>Añadir al carrito</span>
           </button>
         </div>
 
@@ -369,8 +380,9 @@
               <li>✓ Soporte en Discord</li>
             </ul>
           </div>
-          <button onclick="seleccionarPlan('semanal')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-sm transition">
-            Elegir Semanal
+          <button onclick="agregarAlCarrito('semanal')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            <span>Añadir al carrito</span>
           </button>
         </div>
 
@@ -389,8 +401,9 @@
               <li>✓ Actualizaciones incluidas</li>
             </ul>
           </div>
-          <button onclick="seleccionarPlan('mensual')" class="w-full py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-sm transition">
-            Elegir Mensual
+          <button onclick="agregarAlCarrito('mensual')" class="w-full py-2.5 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            <span>Añadir al carrito</span>
           </button>
         </div>
 
@@ -406,8 +419,9 @@
               <li>✓ Soporte prioritario</li>
             </ul>
           </div>
-          <button onclick="seleccionarPlan('trimestral')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-sm transition">
-            Elegir Trimestral
+          <button onclick="agregarAlCarrito('trimestral')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            <span>Añadir al carrito</span>
           </button>
         </div>
 
@@ -423,8 +437,9 @@
               <li>✓ Máximo ahorro para networks</li>
             </ul>
           </div>
-          <button onclick="seleccionarPlan('anual')" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-sm transition">
-            Elegir Anual
+          <button onclick="agregarAlCarrito('anual')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            <span>Añadir al carrito</span>
           </button>
         </div>
       </div>
@@ -464,13 +479,39 @@
             <span class="mono text-cyan-400 text-lg">+</span>
           </button>
           <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/70 pt-3">
-            Al elegir un plan vinculamos tu cuenta de Discord y pre-rellenamos tu correo en la pasarela de pago. En cuanto se confirma el pago, nuestro servidor activa tu licencia automáticamente en segundos sin esperas manuales.
+            Al tramitar el carrito vinculamos tu cuenta de Discord y pre-rellenamos tu correo en la pasarela de pago. En cuanto se confirma el pago, nuestro servidor activa tu licencia automáticamente al instante sin esperas manuales.
           </div>
         </div>
       </div>
     </section>
 
   </main>
+
+  <!-- ========================================================= -->
+  <!-- PANEL LATERAL DEL CARRITO DE COMPRA (DRAWER)              -->
+  <!-- ========================================================= -->
+  <div id="cart-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end" onclick="if(event.target === this) cerrarCarrito()">
+    <div class="w-full max-w-md bg-[#090e1a] border-l border-slate-800 h-full flex flex-col justify-between p-6 shadow-2xl">
+      <!-- Cabecera carrito -->
+      <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+        <div class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <h3 class="font-extrabold text-white text-lg">Tu Carrito</h3>
+        </div>
+        <button onclick="cerrarCarrito()" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
+      </div>
+
+      <!-- Cuerpo del carrito (Se rellena por JS) -->
+      <div id="cart-body" class="flex-1 py-6 overflow-y-auto space-y-6">
+      </div>
+
+      <!-- Pie del carrito con botón de compra -->
+      <div id="cart-footer" class="border-t border-slate-800 pt-4 space-y-3">
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL HALLAZGOS JSON -->
   <div id="modal-hallazgos" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
@@ -524,13 +565,162 @@
       anual: ''
     };
 
+    const PLANES_INFO = {
+      diario: { nombre: 'STYX GUARD — Diario', duracion: '24 Horas de acceso', precio: '2,99 €' },
+      semanal: { nombre: 'STYX GUARD — Semanal', duracion: '7 Días de acceso', precio: '6,99 €' },
+      mensual: { nombre: 'STYX GUARD — Mensual', duracion: '30 Días de acceso', precio: '14,99 €' },
+      trimestral: { nombre: 'STYX GUARD — Trimestral', duracion: '90 Días de acceso', precio: '35,99 €' },
+      anual: { nombre: 'STYX GUARD — Anual', duracion: '365 Días de acceso', precio: '119,99 €' }
+    };
+
     const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let usuarioActual = null;
     let escaneosCache = [];
     let demoTimers = [];
 
     // ==========================================
-    // 2. SIMULADOR INTERACTIVO EN VIVO
+    // 2. SISTEMA DE CARRITO DE COMPRA
+    // ==========================================
+    function obtenerPlanCarrito() {
+      return localStorage.getItem('styx_carrito_plan');
+    }
+
+    function agregarAlCarrito(plan) {
+      localStorage.setItem('styx_carrito_plan', plan);
+      actualizarBadgeCarrito();
+      abrirCarrito();
+    }
+
+    function vaciarCarrito() {
+      localStorage.removeItem('styx_carrito_plan');
+      localStorage.removeItem('styx_checkout_auto');
+      actualizarBadgeCarrito();
+      renderizarCarrito();
+    }
+
+    function actualizarBadgeCarrito() {
+      const plan = obtenerPlanCarrito();
+      const badge = document.getElementById('cart-badge');
+      if (plan && PLANES_INFO[plan]) {
+        badge.classList.remove('hidden');
+        badge.textContent = '1';
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    function abrirCarrito() {
+      renderizarCarrito();
+      document.getElementById('cart-drawer-overlay').classList.remove('hidden');
+    }
+
+    function cerrarCarrito() {
+      document.getElementById('cart-drawer-overlay').classList.add('hidden');
+    }
+
+    function renderizarCarrito() {
+      const planKey = obtenerPlanCarrito();
+      const plan = planKey ? PLANES_INFO[planKey] : null;
+      const bodyEl = document.getElementById('cart-body');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (!plan) {
+        bodyEl.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center space-y-4 py-12">
+            <div class="w-14 h-14 rounded-full bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+            <div class="space-y-1">
+              <p class="font-bold text-white">Tu carrito está vacío</p>
+              <p class="text-xs text-slate-400">Selecciona una licencia para continuar con la compra.</p>
+            </div>
+            <a href="#planes-section" onclick="cerrarCarrito()" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition">
+              Ver planes disponibles
+            </a>
+          </div>
+        `;
+        footerEl.innerHTML = '';
+        return;
+      }
+
+      const bloqueCuenta = usuarioActual
+        ? `
+          <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+            <div class="text-[11px] mono text-emerald-400 font-bold">✓ CUENTA DISCORD VINCULADA</div>
+            <div class="text-sm font-semibold text-white">${usuarioActual.email}</div>
+            <div class="text-xs text-slate-400">La licencia se activará automáticamente en este correo al pagar.</div>
+          </div>
+        `
+        : `
+          <div class="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 space-y-2">
+            <div class="text-[11px] mono text-indigo-300 font-bold">PASO PREVIO OBLIGATORIO</div>
+            <div class="text-xs text-slate-300">Conecta tu cuenta de Discord para vincular esta licencia antes de pasar a la pasarela de pago.</div>
+          </div>
+        `;
+
+      bodyEl.innerHTML = `
+        <div class="glass rounded-2xl p-4 space-y-3 border border-cyan-500/30">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-[10px] mono uppercase text-cyan-400">${plan.duracion}</span>
+              <h4 class="font-bold text-white text-base">${plan.nombre}</h4>
+            </div>
+            <button onclick="vaciarCarrito()" class="text-xs text-slate-400 hover:text-red-400 underline">Quitar</button>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-800/80">
+            <span class="text-xs text-slate-400">PINs ilimitados + Panel Web</span>
+            <span class="text-lg font-extrabold text-white mono">${plan.precio}</span>
+          </div>
+        </div>
+
+        ${bloqueCuenta}
+
+        <div class="text-xs text-slate-400 space-y-1.5 px-1">
+          <div class="flex justify-between"><span>Activación:</span><span class="text-slate-200">Instantánea tras el pago</span></div>
+          <div class="flex justify-between"><span>Soporte técnico:</span><span class="text-slate-200">Incluido vía Discord</span></div>
+        </div>
+      `;
+
+      const textoBoton = usuarioActual
+        ? `Tramitar Compra (${plan.precio}) →`
+        : `Conectar Discord y Comprar (${plan.precio})`;
+
+      footerEl.innerHTML = `
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-slate-400">Total a pagar:</span>
+          <span class="text-xl font-black text-cyan-400 mono">${plan.precio}</span>
+        </div>
+        <button onclick="procesarCheckoutCarrito()" class="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2">
+          <span>${textoBoton}</span>
+        </button>
+      `;
+    }
+
+    function procesarCheckoutCarrito() {
+      const plan = obtenerPlanCarrito();
+      if (!plan) return;
+
+      if (!usuarioActual) {
+        localStorage.setItem('styx_checkout_auto', '1');
+        loginConDiscord();
+        return;
+      }
+
+      const enlace = ENLACES_STRIPE[plan];
+      if (!enlace) {
+        cerrarCarrito();
+        document.getElementById('panel-comprador').scrollIntoView({ behavior: 'smooth' });
+        alert(`Carrito listo para: ${usuarioActual.email}\nProducto: ${PLANES_INFO[plan].nombre} (${PLANES_INFO[plan].precio})\n\nCuando pegues tu enlace de Stripe en ENLACES_STRIPE.${plan}, este botón abrirá directamente la pasarela de pago con tu correo de Discord pre-rellenado.`);
+        return;
+      }
+
+      window.location.href = `${enlace}?prefilled_email=${encodeURIComponent(usuarioActual.email)}`;
+    }
+
+    // ==========================================
+    // 3. SIMULADOR INTERACTIVO EN VIVO
     // ==========================================
     function iniciarDemo(tipo) {
       demoTimers.forEach(t => clearTimeout(t));
@@ -591,7 +781,7 @@
     }
 
     // ==========================================
-    // 3. PESTAÑAS DE MÓDULOS FORENSES
+    // 4. PESTAÑAS DE MÓDULOS FORENSES
     // ==========================================
     const MODULOS_DATA = {
       ram: {
@@ -654,7 +844,7 @@
     }
 
     // ==========================================
-    // 4. FAQ Y MODAL DE TRANSPARENCIA
+    // 5. FAQ Y MODAL DE TRANSPARENCIA
     // ==========================================
     function toggleFaq(btn) {
       const content = btn.nextElementSibling;
@@ -675,7 +865,7 @@
     }
 
     // ==========================================
-    // 5. AUTENTICACIÓN CON DISCORD (SUPABASE)
+    // 6. AUTENTICACIÓN CON DISCORD (SUPABASE)
     // ==========================================
     async function loginConDiscord() {
       const { error } = await supabaseClient.auth.signInWithOAuth({
@@ -696,7 +886,7 @@
     }
 
     async function cerrarSesion() {
-      localStorage.removeItem('styx_plan_pendiente');
+      localStorage.removeItem('styx_checkout_auto');
       await supabaseClient.auth.signOut();
       window.location.reload();
     }
@@ -715,7 +905,7 @@
 
       document.getElementById('nav-lock-icon').textContent = '🔓';
       document.getElementById('auth-header-area').innerHTML = `
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5">
           <img src="${avatar}" class="w-8 h-8 rounded-full border border-cyan-400">
           <span class="text-sm font-semibold text-white hidden sm:inline">${nombre}</span>
         </div>
@@ -730,12 +920,12 @@
     }
 
     // ==========================================
-    // 6. CONSULTAR LICENCIA EN RENDER
+    // 7. CONSULTAR LICENCIA EN RENDER
     // ==========================================
     async function refrescarDatos() {
       if (!usuarioActual?.email) return;
       const badge = document.getElementById('license-badge');
-      const planPendiente = localStorage.getItem('styx_plan_pendiente');
+      const checkoutAuto = localStorage.getItem('styx_checkout_auto');
 
       try {
         const res = await fetch(`${API_URL}/api/escaneos/${encodeURIComponent(usuarioActual.email)}`);
@@ -748,14 +938,15 @@
           document.getElementById('no-license-box').classList.remove('hidden');
           document.getElementById('active-tools').classList.add('hidden');
 
-          if (planPendiente) {
-            localStorage.removeItem('styx_plan_pendiente');
-            seleccionarPlan(planPendiente);
+          // Si venía de pulsar comprar dentro del carrito, reabre el carrito ya vinculado
+          if (checkoutAuto && obtenerPlanCarrito()) {
+            localStorage.removeItem('styx_checkout_auto');
+            abrirCarrito();
           }
           return;
         }
 
-        localStorage.removeItem('styx_plan_pendiente');
+        localStorage.removeItem('styx_checkout_auto');
         badge.textContent = 'LICENCIA ACTIVA';
         badge.className = 'px-2.5 py-0.5 rounded-full text-xs mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
 
@@ -806,7 +997,7 @@
     }
 
     // ==========================================
-    // 7. GENERADOR DE PIN Y SELECCIÓN DE PLANES
+    // 8. GENERADOR DE PIN
     // ==========================================
     async function generarPin() {
       if (!usuarioActual?.email) return;
@@ -841,25 +1032,9 @@
       alert('PIN copiado: ' + pin);
     }
 
-    function seleccionarPlan(plan) {
-      if (!usuarioActual) {
-        localStorage.setItem('styx_plan_pendiente', plan);
-        loginConDiscord();
-        return;
-      }
-
-      const enlace = ENLACES_STRIPE[plan];
-      if (!enlace) {
-        document.getElementById('panel-comprador').scrollIntoView({ behavior: 'smooth' });
-        alert(`Cuenta de Discord vinculada: ${usuarioActual.email}\nPlan seleccionado: ${plan.toUpperCase()}\n\nCuando pegues tus enlaces de Stripe en ENLACES_STRIPE.${plan}, este botón abrirá directamente el pago con este correo pre-rellenado.`);
-        return;
-      }
-
-      window.location.href = `${enlace}?prefilled_email=${encodeURIComponent(usuarioActual.email)}`;
-    }
-
-    // Inicializar primera pestaña de módulos al cargar
+    // Inicializar estado inicial
     cambiarModulo('ram');
+    actualizarBadgeCarrito();
   </script>
 </body>
 </html>
