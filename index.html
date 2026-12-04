@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STYX GUARD PRO // Forensic Intelligence Portal</title>
+  <style>
+    :root {
+      --bg-dark: #030d14;
+      --bg-card: #05141d;
+      --bg-card-alt: #081e29;
+      --border: #113a4b;
+      --cyan: #00e5ff;
+      --teal: #1de9b6;
+      --green: #00e676;
+      --red: #ff1744;
+      --yellow: #ffd600;
+      --text-main: #f0fdfa;
+      --text-muted: #67a4b5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at top right, #072230 0%, var(--bg-dark) 60%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: #030b10;
+      border-bottom: 1px solid #0d3140;
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-box {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: #06222d; border: 1.5px solid var(--teal);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+    }
+    .brand h1 { font-size: 18px; font-weight: 900; letter-spacing: 0.5px; }
+    .brand span { font-size: 11px; color: #40c4ff; font-weight: 600; display: block; }
+
+    .nav-tabs { display: flex; gap: 10px; }
+    .tab-btn {
+      background: var(--bg-card-alt); color: var(--text-muted);
+      border: 1px solid var(--border); padding: 9px 18px;
+      border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn:hover { border-color: var(--teal); color: var(--text-main); }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #00a8ff, #00d2b8, #00e676);
+      color: #021116; border: none;
+    }
+
+    main { max-width: 1220px; width: 100%; margin: 32px auto; padding: 0 20px; flex: 1; }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #00a8ff, #00d2b8, #00e676);
+      color: #021116; font-weight: 800; font-size: 14px;
+      padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.3); transition: 0.2s;
+    }
+    .btn-primary:disabled {
+      background: #0e2430; color: #466b7a; box-shadow: none; cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: var(--bg-card-alt); color: #a7ffeb;
+      border: 1px solid #155e75; padding: 10px 18px;
+      border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .btn-secondary:hover { border-color: var(--teal); background: #0c2e3e; }
+
+    input[type="email"] {
+      background: #041118; border: 1.5px solid #155e75; color: var(--green);
+      padding: 12px 16px; border-radius: 8px; font-size: 14px; width: 100%;
+      outline: none;
+    }
+    input[type="email"]:focus { border-color: var(--teal); }
+
+    .download-card {
+      max-width: 680px; margin: 20px auto; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 14px; padding: 32px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .terms-box {
+      background: #041118; border: 1px solid #103647; border-radius: 8px;
+      padding: 16px; height: 190px; overflow-y: auto; margin: 16px 0;
+      font-size: 13px; color: #8ecae6; line-height: 1.6;
+    }
+    .checkbox-row {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 22px;
+      cursor: pointer; font-size: 13.5px; font-weight: 600;
+    }
+    .checkbox-row input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
+
+    .login-box {
+      max-width: 440px; margin: 40px auto; background: var(--bg-card);
+      border: 1px solid var(--border); border-radius: 14px; padding: 30px;
+      text-align: center;
+    }
+    .dashboard-grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+    @media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr; } }
+
+    .panel-box {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 20px;
+    }
+    .pin-display {
+      background: #030b10; border: 1.5px dashed var(--teal); border-radius: 10px;
+      padding: 16px; text-align: center; margin: 16px 0;
+    }
+    .pin-code {
+      font-family: Consolas, monospace; font-size: 26px; font-weight: 900;
+      color: var(--green); letter-spacing: 2px;
+    }
+
+    .scan-item {
+      background: var(--bg-card-alt); border: 1px solid var(--border);
+      border-radius: 9px; padding: 12px 14px; margin-bottom: 10px;
+      cursor: pointer; transition: 0.15s;
+    }
+    .scan-item:hover, .scan-item.active { border-color: var(--teal); background: #0c2f40; }
+
+    .badge {
+      padding: 3px 8px; border-radius: 5px; font-size: 10.5px;
+      font-weight: 800; display: inline-block;
+    }
+    .badge-LIMPIO, .badge-INFO { background: #062922; color: var(--green); border: 1px solid var(--green); }
+    .badge-REVISAR, .badge-AVISO { background: #291e05; color: var(--yellow); border: 1px solid var(--yellow); }
+    .badge-SOSPECHOSO, .badge-CRÍTICO { background: #2b0914; color: #ff5272; border: 1px solid var(--red); }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: var(--bg-card-alt); border: 1px solid var(--border); border-radius: 9px; padding: 12px; }
+    .kpi small { color: var(--text-muted); font-size: 10px; font-weight: 700; display: block; }
+    .kpi strong { font-size: 18px; margin-top: 4px; display: block; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-pill {
+      background: #071c26; color: #40c4ff; border: 1px solid #123c4d;
+      padding: 6px 12px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .filter-pill.active { background: #0e3647; border-color: var(--teal); color: var(--text-main); }
+
+    .hallazgo-row {
+      background: #061822; border: 1px solid #0e2f3e; border-radius: 8px;
+      padding: 11px 14px; margin-bottom: 8px;
+      display: grid; grid-template-columns: 90px 130px 1fr; gap: 10px; align-items: center;
+    }
+    .hallazgo-evidencia {
+      font-family: Consolas, monospace; font-size: 11px; color: #74a8b8;
+      word-break: break-all; margin-top: 3px;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo-box">
+        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+          <path d="M6 34H11L13 27L17 24V11L20 7H34L37 10V15H29V18H35V21H26L24 25H29L31 28L27 29L25 27L23 31L25 38H21L19 33L16 38H12L14 32L9 33L5 28L7 26Z" fill="#1de9b6"/>
+        </svg>
+      </div>
+      <div>
+        <h1>STYX GUARD PRO</h1>
+        <span>FORENSIC INTELLIGENCE & CLOUD TELEMETRY</span>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button id="navDescarga" class="tab-btn active" onclick="cambiarVista('descarga')">Descargar Cliente (.EXE)</button>
+      <button id="navPanel" class="tab-btn" onclick="cambiarVista('panel')">Panel de Compradores</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECCIÓN 1: DESCARGA PÚBLICA CON TÉRMINOS Y CONDICIONES -->
+    <section id="vistaDescarga">
+      <div class="download-card">
+        <span style="color: var(--teal); font-size: 11px; font-weight: 800; letter-spacing: 1px;">VERIFICACIÓN OFICIAL THE ISLE: EVRIMA</span>
+        <h2 style="font-size: 24px; margin-top: 6px;">Descarga de STYX GUARD Client</h2>
+        <p style="color: var(--text-muted); font-size: 13.5px; margin-top: 6px;">
+          Para iniciar la auditoría solicitada por el administrador, lee y acepta los Términos y Condiciones antes de descargar la herramienta.
+        </p>
+
+        <div class="terms-box">
+          <strong>TÉRMINOS Y CONDICIONES DE USO Y PRIVACIDAD — STYX GUARD</strong><br><br>
+          1. <strong>Consentimiento Voluntario:</strong> Al descargar y ejecutar este software, aceptas de forma voluntaria someter tu equipo a una inspección técnica en tiempo real.<br><br>
+          2. <strong>Alcance de la Inspección:</strong> STYX GUARD analiza exclusivamente procesos activos en memoria, configuración gráfica del juego (<em>GameUserSettings.ini</em>, <em>Engine.ini</em>), historial reciente de ejecución del sistema (BAM / Prefetch) e integridad de archivos del directorio de <em>The Isle: Evrima</em>.<br><br>
+          3. <strong>Privacidad Total:</strong> El programa no recopila contraseñas, historiales de navegación, documentos personales ni almacena registros locales en tu disco duro.<br><br>
+          4. <strong>Confidencialidad de Resultados:</strong> Los resultados técnicos se transmiten cifrados únicamente al administrador que generó tu PIN de sesión.
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="chkWebTerminos" onchange="toggleDescarga()" />
+          <span>He leído y acepto los Términos y Condiciones de auditoría.</span>
+        </label>
+
+        <button id="btnDescargarExe" class="btn-primary" style="width: 100%;" disabled onclick="iniciarDescargaExe()">
+          Acepta los términos para descargar styx_guard.exe
+        </button>
+
+        <p style="color: #4e7e8f; font-size: 11.5px; text-align: center; margin-top: 14px;">
+          Recomendación: Ejecuta <strong>styx_guard.exe</strong> como Administrador e introduce el PIN que te facilite el staff.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: PANEL DE COMPRADORES (GENERAR PIN + RESULTADOS) -->
+    <section id="vistaPanel" class="hidden">
+
+      <div id="bloqueLogin" class="login-box">
+        <span style="color: var(--green); font-size: 11px; font-weight: 800;">ACCESO EXCLUSIVO CLIENTES</span>
+        <h2 style="margin: 8px 0 6px;">Panel de Auditoría</h2>
+        <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 20px;">
+          Introduce el correo asociado a tu licencia activa de STYX GUARD.
+        </p>
+        <input type="email" id="inputEmailComprador" placeholder="ejemplo: admin@styxguard.com" />
+        <button id="btnLogin" class="btn-primary" style="width: 100%; margin-top: 14px;" onclick="iniciarSesionPanel()">
+          Entrar al Panel
+        </button>
+        <p id="msgLoginError" style="color: #ff5272; font-size: 12.5px; margin-top: 12px;" class="hidden"></p>
+      </div>
+
+      <div id="bloqueDashboard" class="dashboard-grid hidden">
+        <div>
+          <div class="panel-box" style="margin-bottom: 18px;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span style="color: var(--teal); font-size: 11px; font-weight: 800;">GENERADOR DE PIN</span>
+              <button onclick="cerrarSesion()" style="background:none; border:none; color:#ff5272; font-size:11px; cursor:pointer; font-weight:700;">Salir</button>
+            </div>
+            <h3 id="lblUsuarioNombre" style="margin-top: 4px; font-size: 16px;">—</h3>
+            <p style="color: var(--text-muted); font-size: 12px; margin-top: 4px;">
+              Genera un PIN único (válido 15 min) y pásaselo al jugador junto al enlace de descarga.
+            </p>
+
+            <div id="cajaPinGenerado" class="pin-display hidden">
+              <div id="txtPinGenerado" class="pin-code">STYX-000000</div>
+              <small id="txtPinExpira" style="color: var(--text-muted); font-size: 11px; display: block; margin-top: 4px;">Válido por 15 minutos</small>
+              <button class="btn-secondary" style="margin-top: 10px; padding: 6px 14px; font-size: 12px;" onclick="copiarPin()">Copiar PIN</button>
+            </div>
+
+            <button id="btnGenerarPin" class="btn-primary" style="width: 100%; margin-top: 14px;" onclick="generarNuevoPin()">
+              + Generar Nuevo PIN
+            </button>
+          </div>
+
+          <div class="panel-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+              <span style="color: var(--teal); font-size: 11px; font-weight: 800;">ESCANEOS RECIBIDOS</span>
+              <button class="btn-secondary" style="padding: 5px 10px; font-size: 11px;" onclick="cargarReportes()">Actualizar</button>
+            </div>
+            <div id="listaEscaneos" style="max-height: 400px; overflow-y: auto;">
+              <p style="color: var(--text-muted); font-size: 12.5px;">Cargando reportes...</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div id="visorVacio" style="text-align: center; padding: 80px 20px; color: var(--text-muted);">
+            <h3 style="color: var(--text-main); margin-bottom: 6px;">Ningún reporte seleccionado</h3>
+            <p style="font-size: 13px;">Genera un PIN, espera a que el jugador complete el escaneo y pulsa <strong>Actualizar</strong> para ver los hallazgos aquí.</p>
+          </div>
+
+          <div id="visorReporte" class="hidden">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px;">
+              <div>
+                <span id="repPin" style="color: var(--teal); font-family: Consolas; font-weight: 800; font-size: 13px;">PIN: —</span>
+                <h2 id="repFecha" style="font-size: 18px; margin-top: 2px;">Reporte Forense</h2>
+              </div>
+              <span id="repAdminBadge" class="badge badge-INFO">ADMIN</span>
+            </div>
+
+            <div class="kpis">
+              <div class="kpi"><small>VEREDICTO</small><strong id="kpiVeredicto">—</strong></div>
+              <div class="kpi"><small>CRÍTICOS</small><strong id="kpiCriticos" style="color: var(--red);">0</strong></div>
+              <div class="kpi"><small>AVISOS</small><strong id="kpiAvisos" style="color: var(--yellow);">0</strong></div>
+              <div class="kpi"><small>UPTIME PC</small><strong id="kpiUptime" style="color: var(--green);">—</strong></div>
+            </div>
+
+            <div class="filter-bar" id="barraFiltrosBloque">
+              <button class="filter-pill active" onclick="filtrarModulo('TODOS', this)">Todos</button>
+              <button class="filter-pill" onclick="filtrarModulo('Hacks', this)">Hacks</button>
+              <button class="filter-pill" onclick="filtrarModulo('Macros', this)">Macros</button>
+              <button class="filter-pill" onclick="filtrarModulo('Juego / Mods', this)">Juego / Mods</button>
+              <button class="filter-pill" onclick="filtrarModulo('Sistema / Config', this)">Sistema / .INI</button>
+              <button class="filter-pill" onclick="filtrarModulo('Archivos', this)">Archivos</button>
+              <button class="filter-pill" onclick="filtrarModulo('Steam', this)">Steam</button>
+              <button class="filter-pill" onclick="filtrarModulo('Ejecuciones', this)">Ejecuciones</button>
+            </div>
+
+            <div id="contenedorHallazgos" style="max-height: 460px; overflow-y: auto; padding-right: 4px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const API_URL = "https://styx-api-emkr.onrender.com";
+    const DOWNLOAD_EXE_URL = "https://github.com/pauladiazfndz/styx-guard-releases/releases/download/v1.0/styx_guard.exe";
+
+    let emailActual = localStorage.getItem("styx_email") || "";
+    let escaneosCache = [];
+    let hallazgosActuales = [];
+    let moduloFiltroActual = "TODOS";
+
+    function cambiarVista(vista) {
+      document.getElementById("vistaDescarga").classList.toggle("hidden", vista !== "descarga");
+      document.getElementById("vistaPanel").classList.toggle("hidden", vista !== "panel");
+      document.getElementById("navDescarga").classList.toggle("active", vista === "descarga");
+      document.getElementById("navPanel").classList.toggle("active", vista === "panel");
+
+      if (vista === "panel" && emailActual) {
+        document.getElementById("inputEmailComprador").value = emailActual;
+        iniciarSesionPanel();
+      }
+    }
+
+    function toggleDescarga() {
+      const ok = document.getElementById("chkWebTerminos").checked;
+      const btn = document.getElementById("btnDescargarExe");
+      btn.disabled = !ok;
+      btn.textContent = ok ? "Descargar styx_guard.exe Ahora" : "Acepta los términos para descargar styx_guard.exe";
+    }
+
+    function iniciarDescargaExe() {
+      window.location.href = DOWNLOAD_EXE_URL;
+    }
+
+    async function iniciarSesionPanel() {
+      const email = document.getElementById("inputEmailComprador").value.trim().toLowerCase();
+      const errEl = document.getElementById("msgLoginError");
+      const btn = document.getElementById("btnLogin");
+      if (!email) return;
+
+      errEl.classList.add("hidden");
+      btn.disabled = true;
+      btn.textContent = "Conectando con servidor...";
+
+      try {
+        const res = await fetch(`${API_URL}/api/escaneos/${encodeURIComponent(email)}`);
+        const data = await res.json();
+
+        if (!res.ok) {
+          errEl.textContent = data.error || "Este correo no tiene una licencia activa.";
+          errEl.classList.remove("hidden");
+          btn.disabled = false;
+          btn.textContent = "Entrar al Panel";
+          return;
+        }
+
+        emailActual = email;
+        localStorage.setItem("styx_email", email);
+        document.getElementById("lblUsuarioNombre").textContent = data.usuario.nombre_usuario;
+        document.getElementById("bloqueLogin").classList.add("hidden");
+        document.getElementById("bloqueDashboard").classList.remove("hidden");
+
+        escaneosCache = data.escaneos;
+        renderizarListaEscaneos();
+      } catch (e) {
+        errEl.textContent = "El servidor está despertando (tarda ~25s en Render Free). Pulsa de nuevo.";
+        errEl.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Entrar al Panel";
+      }
+    }
+
+    function cerrarSesion() {
+      localStorage.removeItem("styx_email");
+      emailActual = "";
+      document.getElementById("bloqueDashboard").classList.add("hidden");
+      document.getElementById("bloqueLogin").classList.remove("hidden");
+    }
+
+    async function generarNuevoPin() {
+      const btn = document.getElementById("btnGenerarPin");
+      btn.disabled = true;
+      btn.textContent = "Generando PIN...";
+
+      try {
+        const res = await fetch(`${API_URL}/api/pins/generar`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: emailActual })
+        });
+        const data = await res.json();
+
+        if (res.ok) {
+          document.getElementById("txtPinGenerado").textContent = data.pin;
+          const expira = new Date(data.expira_en).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          document.getElementById("txtPinExpira").textContent = `Válido hasta las ${expira} (1 solo uso)`;
+          document.getElementById("cajaPinGenerado").classList.remove("hidden");
+        } else {
+          alert(data.error || "Error al generar PIN");
+        }
+      } catch (e) {
+        alert("Error de red al conectar con Render.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "+ Generar Nuevo PIN";
+      }
+    }
+
+    function copiarPin() {
+      const pin = document.getElementById("txtPinGenerado").textContent;
+      navigator.clipboard.writeText(pin);
+      alert("PIN copiado: " + pin);
+    }
+
+    async function cargarReportes() {
+      const res = await fetch(`${API_URL}/api/escaneos/${encodeURIComponent(emailActual)}`);
+      if (res.ok) {
+        const data = await res.json();
+        escaneosCache = data.escaneos;
+        renderizarListaEscaneos();
+      }
+    }
+
+    function renderizarListaEscaneos() {
+      const cont = document.getElementById("listaEscaneos");
+      if (!escaneosCache.length) {
+        cont.innerHTML = `<p style="color: var(--text-muted); font-size: 12.5px;">Aún no has recibido ningún escaneo.</p>`;
+        return;
+      }
+
+      cont.innerHTML = escaneosCache.map((s, idx) => {
+        const fecha = new Date(s.fecha_escaneo).toLocaleString();
+        const pinTxt = s.pins?.codigo_pin || "PIN";
+        return `
+          <div class="scan-item" onclick="abrirReporte(${idx}, this)">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong style="font-family:Consolas; color:#e0f2fe; font-size:13px;">${pinTxt}</strong>
+              <span class="badge badge-${s.veredicto}">${s.veredicto}</span>
+            </div>
+            <div style="font-size:11px; color:var(--text-muted); margin-top:5px;">
+              ${fecha} • Críticos: <strong style="color:#ff5272;">${s.total_criticos}</strong>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function abrirReporte(index, el) {
+      document.querySelectorAll(".scan-item").forEach(i => i.classList.remove("active"));
+      el.classList.add("active");
+
+      const rep = escaneosCache[index];
+      document.getElementById("visorVacio").classList.add("hidden");
+      document.getElementById("visorReporte").classList.remove("hidden");
+
+      document.getElementById("repPin").textContent = `PIN: ${rep.pins?.codigo_pin || "N/A"}`;
+      document.getElementById("repFecha").textContent = `Escaneo del ${new Date(rep.fecha_escaneo).toLocaleString()}`;
+
+      const adminBadge = document.getElementById("repAdminBadge");
+      adminBadge.textContent = rep.es_admin ? "EJECUTADO COMO ADMIN" : "SIN PERMISOS ADMIN";
+      adminBadge.className = rep.es_admin ? "badge badge-INFO" : "badge badge-AVISO";
+
+      const kpiVer = document.getElementById("kpiVeredicto");
+      kpiVer.textContent = rep.veredicto;
+      kpiVer.style.color = rep.veredicto === "SOSPECHOSO" ? "var(--red)" : (rep.veredicto === "REVISAR" ? "var(--yellow)" : "var(--green)");
+
+      document.getElementById("kpiCriticos").textContent = rep.total_criticos;
+      document.getElementById("kpiAvisos").textContent = rep.total_avisos;
+      document.getElementById("kpiUptime").textContent = rep.uptime_pc || "--";
+
+      hallazgosActuales = rep.hallazgos_json || [];
+      moduloFiltroActual = "TODOS";
+      document.querySelectorAll(".filter-pill").forEach((b, i) => b.classList.toggle("active", i === 0));
+      renderizarHallazgos();
+    }
+
+    function filtrarModulo(modulo, btn) {
+      moduloFiltroActual = modulo;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderizarHallazgos();
+    }
+
+    function renderizarHallazgos() {
+      const cont = document.getElementById("contenedorHallazgos");
+      const filtrados = moduloFiltroActual === "TODOS"
+        ? hallazgosActuales
+        : hallazgosActuales.filter(h => (h.Modulo || h.modulo) === moduloFiltroActual);
+
+      if (!filtrados.length) {
+        cont.innerHTML = `<p style="color:var(--text-muted); font-size:13px; padding:20px 0;">Sin registros en este bloque.</p>`;
+        return;
+      }
+
+      cont.innerHTML = filtrados.map(h => {
+        const sev = h.Severidad || h.severidad || "INFO";
+        const mod = h.Modulo || h.modulo || "";
+        const desc = h.Descripcion || h.descripcion || "";
+        const evid = h.Evidencia || h.evidencia || "";
+        return `
+          <div class="hallazgo-row">
+            <div><span class="badge badge-${sev}">${sev}</span></div>
+            <div style="color:#40c4ff; font-size:12px; font-weight:700;">${mod}</div>
+            <div>
+              <div style="font-size:13px; font-weight:600; color:#e6f7ff;">${desc}</div>
+              <div class="hallazgo-evidencia">${evid}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+</body>
+</html>
