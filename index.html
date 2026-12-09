@@ -89,10 +89,9 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 w-full space-y-24">
 
     <!-- ========================================================= -->
-    <!-- PANEL DE COMPRADOR (CON ISOLACIÓN POR USUARIO Y MODO ADMIN) -->
+    <!-- PANEL DE COMPRADOR                                        -->
     <!-- ========================================================= -->
     <section id="panel-comprador" class="hidden space-y-6 border-b border-slate-800/80 pb-16">
-      <!-- Cabecera táctica del panel -->
       <div class="glass rounded-2xl p-6 border border-cyan-500/25 bg-gradient-to-r from-slate-900/90 via-[#0b1324] to-slate-900/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="flex items-center gap-4">
           <div class="relative">
@@ -232,20 +231,20 @@
               </div>
             </div>
 
-            <a id="download-exe-link" href="#descarga-exe" onclick="alert('Sustituye el enlace #descarga-exe por la URL directa de tu STYX_GUARD.exe (por ejemplo en GitHub Releases).')" class="block w-full text-center py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-cyan-500/40 text-cyan-300 font-bold text-sm transition">
+            <button id="btn-descargar-exe" onclick="descargarClienteExe()" class="w-full text-center py-3.5 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 border border-cyan-500/40 text-cyan-300 font-bold text-sm transition">
               ⬇ Descargar STYX_GUARD.exe
-            </a>
+            </button>
           </div>
         </div>
 
-        <!-- 3. Lista de PINs Generados (Propios o Todos si es Admin) -->
+        <!-- 3. Lista de PINs Generados -->
         <div class="glass rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 mono text-xs font-bold flex items-center justify-center">03</span>
               <h3 id="titulo-tabla-pins" class="font-bold text-white text-lg">Mis PINs Generados</h3>
             </div>
-            <span class="text-xs mono text-slate-400">Solo visibles para su creador</span>
+            <button onclick="refrescarDatos()" class="text-xs mono text-cyan-400 hover:underline">↻ Sincronizar</button>
           </div>
 
           <div class="overflow-x-auto max-h-64 overflow-y-auto">
@@ -259,7 +258,7 @@
           </div>
         </div>
 
-        <!-- 4. Historial de Escaneos con Buscador y Filtros -->
+        <!-- 4. Historial de Escaneos -->
         <div class="glass rounded-2xl p-6 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
@@ -590,9 +589,7 @@
 
   </main>
 
-  <!-- ========================================================= -->
-  <!-- MODAL DE AUTENTICACIÓN (DISCORD + CORREO Y CONTRASEÑA)    -->
-  <!-- ========================================================= -->
+  <!-- MODAL DE AUTENTICACIÓN -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) cerrarModalAuth()">
     <div class="glass rounded-2xl max-w-md w-full p-6 sm:p-7 space-y-6 border border-cyan-500/30 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -643,9 +640,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- PANEL LATERAL DEL CARRITO DE COMPRA (DRAWER)              -->
-  <!-- ========================================================= -->
+  <!-- PANEL LATERAL DEL CARRITO DE COMPRA -->
   <div id="cart-drawer-overlay" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex justify-end" onclick="if(event.target === this) cerrarCarrito()">
     <div class="w-full max-w-md bg-[#090e1a] border-l border-slate-800 h-full flex flex-col justify-between p-6 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -704,11 +699,12 @@
 
   <script>
     // ==========================================
-    // 1. CONFIGURACIÓN (PEGA AQUÍ TU ANON KEY)
+    // 1. CONFIGURACIÓN (CLAVE YA INSERTADA)
     // ==========================================
     const SUPABASE_URL = 'https://dfvfajzqdlwfoborkach.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_lTqWyiWPU6ybkkohZsyn6g_1YlKGS_Z';
     const API_URL = 'https://styx-api-emkr.onrender.com';
+    const URL_DESCARGA_EXE = './STYX_GUARD.exe';
 
     const ENLACES_STRIPE = {
       diario: '',
@@ -737,7 +733,33 @@
     let pinCountdownInterval = null;
 
     // ==========================================
-    // 2. AUTENTICACIÓN DUAL (DISCORD + CORREO)
+    // 2. DESCARGA DEL CLIENTE SCANNER (.EXE)
+    // ==========================================
+    async function descargarClienteExe() {
+      if (URL_DESCARGA_EXE.startsWith('http')) {
+        window.open(URL_DESCARGA_EXE, '_blank');
+        return;
+      }
+
+      try {
+        const check = await fetch(URL_DESCARGA_EXE, { method: 'HEAD' });
+        if (check.ok) {
+          const a = document.createElement('a');
+          a.href = URL_DESCARGA_EXE;
+          a.download = 'STYX_GUARD.exe';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } else {
+          alert('Aún no has subido el ejecutable al repositorio.\n\nPara activarlo:\n1. Entra en tu repositorio de GitHub (styx-web) -> Add file -> Upload files.\n2. Sube tu archivo compilado con el nombre exacto STYX_GUARD.exe y guarda.\n3. En 1 minuto este botón lo descargará automáticamente.');
+        }
+      } catch (e) {
+        window.location.href = URL_DESCARGA_EXE;
+      }
+    }
+
+    // ==========================================
+    // 3. AUTENTICACIÓN DUAL (DISCORD + CORREO)
     // ==========================================
     function abrirModalAuth() {
       document.getElementById('auth-feedback').classList.add('hidden');
@@ -859,7 +881,7 @@
     }
 
     // ==========================================
-    // 3. SISTEMA DE CARRITO DE COMPRA
+    // 4. SISTEMA DE CARRITO DE COMPRA
     // ==========================================
     function obtenerPlanCarrito() {
       return localStorage.getItem('styx_carrito_plan');
@@ -1001,7 +1023,7 @@
     }
 
     // ==========================================
-    // 4. CONSULTAR PINS Y ESCANEOS (FILTRADO POR USUARIO O ADMIN)
+    // 5. CONSULTAR PINS Y ESCANEOS
     // ==========================================
     async function refrescarDatos() {
       if (!usuarioActual?.email) return;
@@ -1014,15 +1036,12 @@
         const token = session?.access_token || sessionTokenActual;
 
         const res = await fetch(`${API_URL}/api/escaneos/${encodeURIComponent(usuarioActual.email)}`, {
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
+          headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await res.json();
 
         esAdminGlobal = Boolean(data.es_admin);
 
-        // Mostrar insignia ADMIN GLOBAL si es el correo de administrador
         const adminBadge = document.getElementById('admin-badge');
         if (esAdminGlobal) {
           adminBadge.classList.remove('hidden');
@@ -1062,8 +1081,12 @@
         document.getElementById('no-license-box').classList.add('hidden');
         document.getElementById('active-tools').classList.remove('hidden');
 
-        pinsCache = data.pins || [];
-        escaneosCache = data.escaneos || [];
+        if (Array.isArray(data.pins)) {
+          pinsCache = data.pins;
+        }
+        if (Array.isArray(data.escaneos)) {
+          escaneosCache = data.escaneos;
+        }
 
         actualizarEstadisticasPanel(escaneosCache, pinsCache);
         pintarTablaPins(pinsCache);
@@ -1228,7 +1251,7 @@
     }
 
     // ==========================================
-    // 5. GENERADOR DE PIN + TEMPORIZADOR + TICKET
+    // 6. GENERADOR DE PIN + ACTUALIZACIÓN INSTANTÁNEA
     // ==========================================
     async function generarPin() {
       if (!usuarioActual?.email) return;
@@ -1252,7 +1275,18 @@
         if (data.pin) {
           document.getElementById('pin-display').textContent = data.pin;
           iniciarTemporizadorPin(15 * 60);
-          await refrescarDatos(); // Actualiza la tabla de PINs al instante
+
+          const nuevoRegistro = data.registro || {
+            codigo_pin: data.pin,
+            usado: false,
+            expira_en: data.expira_en || new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+            usuarios: { email: usuarioActual.email }
+          };
+          pinsCache = [nuevoRegistro, ...pinsCache.filter(p => p.codigo_pin !== data.pin)];
+          pintarTablaPins(pinsCache);
+          actualizarEstadisticasPanel(escaneosCache, pinsCache);
+
+          await refrescarDatos();
         } else {
           alert(data.error || 'No se pudo generar el PIN');
         }
@@ -1303,7 +1337,7 @@
     }
 
     // ==========================================
-    // 6. SIMULADOR INTERACTIVO Y MÓDULOS
+    // 7. SIMULADOR INTERACTIVO Y MÓDULOS
     // ==========================================
     function iniciarDemo(tipo) {
       demoTimers.forEach(t => clearTimeout(t));
