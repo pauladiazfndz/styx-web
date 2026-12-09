@@ -299,7 +299,6 @@
     <!-- PANTALLA 2: EXPEDIENTE FORENSE DETALLADO (ESTILO SCANNER) -->
     <!-- ========================================================= -->
     <section id="vista-informe-detallado" class="hidden space-y-6 pb-12">
-      <!-- Barra superior de navegación -->
       <div class="flex flex-wrap items-center justify-between gap-3">
         <button onclick="volverAlPanelDesdeInforme()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 text-xs sm:text-sm mono font-bold text-white transition flex items-center gap-2">
           <span>← Volver al Panel de Comprador</span>
@@ -314,7 +313,6 @@
 
       <!-- Cabecera estilo Scanner con Veredicto -->
       <div id="reporte-hero-banner" class="glass rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
-        <!-- Barra superior tipo terminal -->
         <div class="bg-slate-950/95 px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
@@ -325,7 +323,6 @@
           <span id="rep-fecha-badge" class="text-xs mono text-slate-400">--/--/---- --:--</span>
         </div>
 
-        <!-- Contenido del Banner -->
         <div id="rep-banner-body" class="p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div class="flex items-start sm:items-center gap-4">
             <div id="rep-verdict-icon" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-black shrink-0 border">
@@ -376,7 +373,7 @@
         </div>
       </div>
 
-      <!-- Datos extra del sistema auditado (si existen en el JSON) -->
+      <!-- Datos extra del sistema auditado -->
       <div id="rep-sistema-box" class="hidden glass rounded-2xl p-5 space-y-3">
         <div class="text-xs mono text-cyan-400 font-bold uppercase tracking-wider">// TELEMETRÍA DEL EQUIPO AUDITADO</div>
         <div id="rep-sistema-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs mono"></div>
@@ -436,7 +433,7 @@
         </div>
       </div>
 
-      <!-- Datos JSON desplegables solo si se desean consultar -->
+      <!-- Datos JSON desplegables -->
       <details class="glass rounded-2xl p-4 border border-slate-800">
         <summary class="cursor-pointer text-xs mono text-slate-400 hover:text-cyan-400 select-none">
           { } Ver datos técnicos sin procesar (JSON original del escáner)
@@ -833,12 +830,12 @@
 
   <script>
     // ==========================================
-    // 1. CONFIGURACIÓN
+    // 1. CONFIGURACIÓN (CLAVE Y DESCARGA YA LISTAS)
     // ==========================================
     const SUPABASE_URL = 'https://dfvfajzqdlwfoborkach.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_lTqWyiWPU6ybkkohZsyn6g_1YlKGS_Z';
     const API_URL = 'https://styx-api-emkr.onrender.com';
-    const URL_DESCARGA_EXE = './STYX_GUARD.exe';
+    const URL_DESCARGA_EXE = 'https://github.com/pauladiazfndz/styx-web/releases/download/v1.0/STYX_GUARD.exe';
 
     const ENLACES_STRIPE = {
       diario: '',
@@ -870,27 +867,8 @@
     // ==========================================
     // 2. DESCARGA DEL CLIENTE SCANNER (.EXE)
     // ==========================================
-    async function descargarClienteExe() {
-      if (URL_DESCARGA_EXE.startsWith('http')) {
-        window.open(URL_DESCARGA_EXE, '_blank');
-        return;
-      }
-
-      try {
-        const check = await fetch(URL_DESCARGA_EXE, { method: 'HEAD' });
-        if (check.ok) {
-          const a = document.createElement('a');
-          a.href = URL_DESCARGA_EXE;
-          a.download = 'STYX_GUARD.exe';
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-        } else {
-          alert('Aún no has subido STYX_GUARD.exe a tu repositorio.\n\nCuando estés en tu PC:\n1. Entra en tu repositorio styx-web -> Add file -> Upload files.\n2. Sube el archivo con el nombre exacto STYX_GUARD.exe y guarda.');
-        }
-      } catch (e) {
-        window.location.href = URL_DESCARGA_EXE;
-      }
+    function descargarClienteExe() {
+      window.location.href = URL_DESCARGA_EXE;
     }
 
     // ==========================================
@@ -1006,7 +984,6 @@
       const nombre = user.user_metadata?.full_name || user.user_metadata?.name || email.split('@')[0];
       const avatar = user.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=0e7490&color=fff&bold=true`;
 
-      // Ocultar todas las secciones públicas debajo del panel de comprador
       document.getElementById('public-sections').classList.add('hidden');
       document.getElementById('public-nav-links').classList.add('hidden');
 
@@ -1439,11 +1416,9 @@
         }
       };
 
-      // 1. Si es un array directamente
       if (Array.isArray(raw)) {
         raw.forEach(el => clasificarElemento(el));
       } else {
-        // 2. Extraer telemetría de sistema si existe
         const clavesSistema = ['sistema', 'system', 'equipo', 'pc_info', 'info_pc', 'usuario_windows', 'os', 'hwid', 'juego_activo', 'the_isle'];
         clavesSistema.forEach(k => {
           if (raw[k] !== undefined && raw[k] !== null) {
@@ -1455,7 +1430,6 @@
           }
         });
 
-        // 3. Extraer arrays conocidos
         if (Array.isArray(raw.criticos)) raw.criticos.forEach(el => clasificarElemento(el, 'critico'));
         if (Array.isArray(raw.avisos)) raw.avisos.forEach(el => clasificarElemento(el, 'aviso'));
         if (Array.isArray(raw.limpios)) raw.limpios.forEach(el => clasificarElemento(el, 'limpio'));
@@ -1464,7 +1438,6 @@
         if (Array.isArray(raw.detections)) raw.detections.forEach(el => clasificarElemento(el));
         if (Array.isArray(raw.resultados)) raw.resultados.forEach(el => clasificarElemento(el));
 
-        // 4. Revisar cualquier otra clave personalizada del JSON
         const ignorar = new Set([...clavesSistema, 'criticos', 'avisos', 'limpios', 'modulos_ok', 'hallazgos', 'detections', 'resultados', 'veredicto', 'total_criticos', 'total_avisos', 'uptime_pc', 'pin']);
         Object.entries(raw).forEach(([k, v]) => {
           if (ignorar.has(k) || v === null || v === undefined) return;
@@ -1486,7 +1459,6 @@
         });
       }
 
-      // Si el escáner no envió lista de módulos limpios, mostrar las verificaciones base completadas
       if (!limpios.length) {
         agregarCaso(limpios, 'RAM_INSPECTOR', 'Memoria Activa y Procesos', 'Lectura de procesos en memoria completada.');
         agregarCaso(limpios, 'EXECUTION_TRACE', 'Prefetch & Historial BAM', 'Análisis de ejecuciones recientes finalizado.');
@@ -1501,7 +1473,6 @@
       if (!item) return;
       reporteAbiertoActual = item;
 
-      // Cambiar de pantalla: ocultar panel principal y mostrar pantalla de expediente
       document.getElementById('panel-comprador').classList.add('hidden');
       document.getElementById('vista-informe-detallado').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1524,7 +1495,6 @@
         ownerPill.classList.add('hidden');
       }
 
-      // Configurar Banner visual según veredicto
       const heroBanner = document.getElementById('reporte-hero-banner');
       const iconBox = document.getElementById('rep-verdict-icon');
       const headline = document.getElementById('rep-verdict-headline');
@@ -1555,10 +1525,8 @@
       document.getElementById('rep-stat-avisos').textContent = item.total_avisos || 0;
       document.getElementById('rep-stat-uptime').textContent = item.uptime_pc || 'No registrado';
 
-      // Extraer y pintar casos separados
       const { criticos, avisos, limpios, sistema, raw } = extraerCasosForenses(item);
 
-      // Telemetría extra del sistema
       const sysBox = document.getElementById('rep-sistema-box');
       const sysGrid = document.getElementById('rep-sistema-grid');
       if (sistema.length) {
@@ -1573,7 +1541,6 @@
         sysBox.classList.add('hidden');
       }
 
-      // Pintar Críticos
       document.getElementById('badge-count-criticos').textContent = `${criticos.length} ${criticos.length === 1 ? 'caso' : 'casos'}`;
       const critEl = document.getElementById('lista-casos-criticos');
       if (!criticos.length) {
@@ -1598,7 +1565,6 @@
         `).join('');
       }
 
-      // Pintar Avisos
       document.getElementById('badge-count-avisos').textContent = `${avisos.length} ${avisos.length === 1 ? 'caso' : 'casos'}`;
       const avisosEl = document.getElementById('lista-casos-avisos');
       if (!avisos.length) {
@@ -1623,7 +1589,6 @@
         `).join('');
       }
 
-      // Pintar Limpios / Verificados
       document.getElementById('badge-count-limpios').textContent = `${limpios.length} verificados`;
       const limpiosEl = document.getElementById('lista-casos-limpios');
       limpiosEl.innerHTML = limpios.map(l => `
@@ -1637,7 +1602,6 @@
         </div>
       `).join('');
 
-      // JSON original en el desplegable
       document.getElementById('rep-raw-json').textContent = JSON.stringify(raw, null, 2);
     }
 
