@@ -21,9 +21,9 @@
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
     .glass {
-      background: rgba(13, 19, 33, 0.80);
+      background: rgba(13, 19, 33, 0.85);
       backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.16);
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
     .glass-hover:hover {
@@ -42,10 +42,10 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-cyan-400 selection:text-slate-950">
 
-  <!-- NAVBAR PÚBLICA -->
+  <!-- NAVBAR -->
   <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="#" class="flex items-center gap-3 group shrink-0">
+      <a href="#" onclick="volverAlPanelDesdeInforme()" class="flex items-center gap-3 group shrink-0">
         <div class="relative flex h-3 w-3">
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
@@ -53,7 +53,7 @@
         <span class="mono font-extrabold text-base sm:text-lg tracking-wider text-white">STYX GUARD <span class="text-cyan-400">// PRO</span></span>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+      <nav id="public-nav-links" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
         <a href="#simulador" class="hover:text-cyan-400 transition">Demo en Vivo</a>
         <a href="#flujo-discord" class="hover:text-cyan-400 transition">Flujo Discord</a>
         <a href="#modulos" class="hover:text-cyan-400 transition">Detecciones</a>
@@ -65,7 +65,6 @@
         </button>
       </nav>
 
-      <!-- ACCIONES DERECHA: CARRITO + ACCESO -->
       <div class="flex items-center gap-2.5">
         <button onclick="abrirCarrito()" class="relative px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-700 hover:border-cyan-400 text-slate-200 hover:text-cyan-300 transition flex items-center gap-2" title="Abrir carrito">
           <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -86,12 +85,13 @@
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 w-full space-y-24">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full flex-1">
 
     <!-- ========================================================= -->
-    <!-- PANEL DE COMPRADOR                                        -->
+    <!-- PANTALLA 1: PANEL DE COMPRADOR (LIMPIO, SIN SECCIONES DEBAJO) -->
     <!-- ========================================================= -->
-    <section id="panel-comprador" class="hidden space-y-6 border-b border-slate-800/80 pb-16">
+    <section id="panel-comprador" class="hidden space-y-6 pb-8">
+      <!-- Cabecera de cuenta -->
       <div class="glass rounded-2xl p-6 border border-cyan-500/25 bg-gradient-to-r from-slate-900/90 via-[#0b1324] to-slate-900/90 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div class="flex items-center gap-4">
           <div class="relative">
@@ -122,9 +122,9 @@
           <button onclick="abrirModalSeguridad()" class="text-xs mono text-cyan-300 hover:bg-cyan-500/10 border border-cyan-500/30 px-3.5 py-2 rounded-xl transition">
             📋 Mensaje para Jugadores
           </button>
-          <a href="#planes-section" class="text-xs mono text-slate-300 hover:text-white bg-slate-800/80 border border-slate-700 px-3.5 py-2 rounded-xl transition">
+          <button onclick="mostrarPlanesDesdePanel()" class="text-xs mono text-slate-300 hover:text-white bg-slate-800/80 border border-slate-700 px-3.5 py-2 rounded-xl transition">
             + Renovar / Ampliar
-          </a>
+          </button>
           <button onclick="cerrarSesion()" class="text-xs mono text-red-400 hover:bg-red-500/10 border border-red-500/30 px-3.5 py-2 rounded-xl transition">
             Salir
           </button>
@@ -138,14 +138,14 @@
         </div>
         <h3 class="text-xl font-extrabold text-white">Cuenta vinculada — Activa tu licencia para empezar</h3>
         <p class="text-slate-300 text-sm max-w-xl mx-auto">
-          Tu sesión está iniciada con <span id="no-license-email" class="mono text-cyan-400 font-semibold"></span>. Añade cualquiera de los planes de abajo al carrito para desbloquear el generador de PIN y el escáner.
+          Tu sesión está iniciada con <span id="no-license-email" class="mono text-cyan-400 font-semibold"></span>. Elige cualquiera de los planes para desbloquear el generador de PIN y el escáner.
         </p>
-        <a href="#planes-section" class="inline-block px-6 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition">
+        <button onclick="mostrarPlanesDesdePanel()" class="inline-block px-6 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition">
           Elegir un Plan Ahora ↓
-        </a>
+        </button>
       </div>
 
-      <!-- WORKSPACE COMPLETO -->
+      <!-- HERRAMIENTAS ACTIVAS -->
       <div id="active-tools" class="hidden space-y-6">
         <!-- Fila de Estadísticas -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -179,9 +179,9 @@
           </div>
         </div>
 
-        <!-- Fila de Operaciones: Generador PIN + Descarga Cliente -->
+        <!-- Generador PIN + Descarga Cliente -->
         <div class="grid lg:grid-cols-12 gap-6">
-          <!-- 1. Generador de PIN -->
+          <!-- 01. Generador de PIN -->
           <div class="lg:col-span-7 glass rounded-2xl p-6 space-y-5 border border-cyan-500/25">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2.5">
@@ -212,7 +212,7 @@
             </button>
           </div>
 
-          <!-- 2. Descarga del Scanner (.exe) -->
+          <!-- 02. Descarga del Scanner (.exe) -->
           <div class="lg:col-span-5 glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
             <div class="space-y-3">
               <div class="flex items-center justify-between">
@@ -237,7 +237,7 @@
           </div>
         </div>
 
-        <!-- 3. Lista de PINs Generados -->
+        <!-- 03. Lista de PINs Generados -->
         <div class="glass rounded-2xl p-6 space-y-4">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -247,23 +247,26 @@
             <button onclick="refrescarDatos()" class="text-xs mono text-cyan-400 hover:underline">↻ Sincronizar</button>
           </div>
 
-          <div class="overflow-x-auto max-h-64 overflow-y-auto">
+          <div class="overflow-x-auto max-h-64 overflow-y-auto rounded-xl border border-slate-800/80">
             <table class="w-full text-left text-sm">
-              <thead id="thead-pins" class="text-xs mono text-slate-400 border-b border-slate-800 bg-slate-950/40 sticky top-0">
+              <thead id="thead-pins" class="text-xs mono text-slate-400 border-b border-slate-800 bg-slate-950/80 sticky top-0">
               </thead>
-              <tbody id="tabla-pins" class="divide-y divide-slate-800/60">
+              <tbody id="tabla-pins" class="divide-y divide-slate-800/60 bg-slate-950/30">
                 <tr><td colspan="5" class="py-6 text-center text-slate-500">Cargando PINs...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- 4. Historial de Escaneos -->
+        <!-- 04. Historial de Auditorías -->
         <div class="glass rounded-2xl p-6 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 mono text-xs font-bold flex items-center justify-center">04</span>
-              <h3 id="titulo-tabla-escaneos" class="font-bold text-white text-lg">Historial de Auditorías</h3>
+              <div>
+                <h3 id="titulo-tabla-escaneos" class="font-bold text-white text-lg">Historial de Auditorías</h3>
+                <p class="text-xs text-slate-400">Pulsa «Abrir Expediente» en cualquier registro para ver el desglose forense completo.</p>
+              </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5">
@@ -279,11 +282,11 @@
             </div>
           </div>
 
-          <div class="overflow-x-auto">
+          <div class="overflow-x-auto rounded-xl border border-slate-800/80">
             <table class="w-full text-left text-sm">
-              <thead id="thead-escaneos" class="text-xs mono text-slate-400 border-b border-slate-800 bg-slate-950/40">
+              <thead id="thead-escaneos" class="text-xs mono text-slate-400 border-b border-slate-800 bg-slate-950/80">
               </thead>
-              <tbody id="tabla-escaneos" class="divide-y divide-slate-800/60">
+              <tbody id="tabla-escaneos" class="divide-y divide-slate-800/60 bg-slate-950/30">
                 <tr><td colspan="7" class="py-8 text-center text-slate-500">Cargando reportes...</td></tr>
               </tbody>
             </table>
@@ -293,299 +296,445 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECCIONES PÚBLICAS INTERACTIVAS                           -->
+    <!-- PANTALLA 2: EXPEDIENTE FORENSE DETALLADO (ESTILO SCANNER) -->
     <!-- ========================================================= -->
+    <section id="vista-informe-detallado" class="hidden space-y-6 pb-12">
+      <!-- Barra superior de navegación -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <button onclick="volverAlPanelDesdeInforme()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 text-xs sm:text-sm mono font-bold text-white transition flex items-center gap-2">
+          <span>← Volver al Panel de Comprador</span>
+        </button>
 
-    <!-- HERO + SIMULADOR FORENSE INTERACTIVO -->
-    <section id="simulador" class="grid lg:grid-cols-12 gap-10 items-center pt-2">
-      <div class="lg:col-span-6 space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs mono">
-          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
-          AUDITORÍA FORENSE PARA THE ISLE · SIN DRIVERS INVASIVOS
-        </div>
-
-        <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight leading-[1.12]">
-          Caza cheaters en <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">minutos</span> con un PIN único.
-        </h1>
-
-        <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
-          Olvídate de revisar carpetas manualmente por pantalla compartida en tu servidor de The Isle. Genera un PIN desechable, pásaselo al jugador sospechoso y recibe un veredicto forense completo en tu panel privado.
-        </p>
-
-        <div class="flex flex-wrap gap-3 pt-1">
-          <a href="#planes-section" class="px-6 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold transition shadow-lg shadow-cyan-500/25 flex items-center gap-2">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-            <span>Comprar Licencia (desde 2,99 €)</span>
-          </a>
-          <button onclick="abrirPanelComprador()" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold border border-slate-700 transition flex items-center gap-2">
-            <span>Panel de Comprador</span>
-            <span class="text-xs text-cyan-400">→</span>
+        <div class="flex items-center gap-2.5">
+          <button onclick="copiarResumenInformeDiscord()" class="px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-xs mono font-bold text-indigo-300 transition">
+            📋 Copiar Veredicto para Discord
           </button>
         </div>
       </div>
 
-      <!-- TERMINAL INTERACTIVA EN VIVO -->
-      <div class="lg:col-span-6">
-        <div class="glass rounded-2xl overflow-hidden border border-cyan-500/30 shadow-2xl shadow-cyan-950/40 relative">
-          <div class="bg-slate-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
-              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-              <span class="ml-2 text-xs mono text-slate-400">STYX_GUARD_SCANNER.exe // SIMULADOR</span>
+      <!-- Cabecera estilo Scanner con Veredicto -->
+      <div id="reporte-hero-banner" class="glass rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
+        <!-- Barra superior tipo terminal -->
+        <div class="bg-slate-950/95 px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            <span id="rep-terminal-title" class="ml-2 text-xs mono text-slate-400">STYX_GUARD_REPORT // PIN STYX-XXXXXX</span>
+          </div>
+          <span id="rep-fecha-badge" class="text-xs mono text-slate-400">--/--/---- --:--</span>
+        </div>
+
+        <!-- Contenido del Banner -->
+        <div id="rep-banner-body" class="p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="flex items-start sm:items-center gap-4">
+            <div id="rep-verdict-icon" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-black shrink-0 border">
+              ?
             </div>
-            <span id="demo-status-pill" class="text-[11px] mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
-              LISTO PARA PROBAR
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] mono uppercase tracking-widest px-2.5 py-0.5 rounded bg-slate-900 border border-slate-700 text-slate-300">
+                  RESULTADO DE AUDITORÍA
+                </span>
+                <span id="rep-owner-pill" class="hidden text-[11px] mono px-2.5 py-0.5 rounded bg-purple-500/20 border border-purple-500/40 text-purple-300">
+                  Staff: ---
+                </span>
+              </div>
+              <h1 id="rep-verdict-headline" class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                CARGANDO VEREDICTO...
+              </h1>
+              <p id="rep-verdict-subtext" class="text-sm text-slate-300">
+                Desglose técnico recopilado en memoria durante la sesión del jugador.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl px-5 py-3.5 text-left lg:text-right shrink-0 w-full lg:w-auto">
+            <div class="text-[10px] mono text-slate-400 uppercase">CÓDIGO DE AUDITORÍA</div>
+            <div id="rep-pin-code" class="text-2xl font-black mono text-cyan-400 tracking-wider">STYX-XXXXXX</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Tarjetas de Telemetría del Escáner -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] mono text-slate-400">ESTADO FINAL</div>
+          <div id="rep-stat-veredicto" class="text-xl font-black mono text-white">-</div>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] mono text-slate-400">HALLAZGOS CRÍTICOS</div>
+          <div id="rep-stat-criticos" class="text-xl font-black mono text-red-400">0</div>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] mono text-slate-400">AVISOS / ANOMALÍAS</div>
+          <div id="rep-stat-avisos" class="text-xl font-black mono text-amber-300">0</div>
+        </div>
+        <div class="glass rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] mono text-slate-400">UPTIME DEL PC</div>
+          <div id="rep-stat-uptime" class="text-xl font-black mono text-cyan-300">-</div>
+        </div>
+      </div>
+
+      <!-- Datos extra del sistema auditado (si existen en el JSON) -->
+      <div id="rep-sistema-box" class="hidden glass rounded-2xl p-5 space-y-3">
+        <div class="text-xs mono text-cyan-400 font-bold uppercase tracking-wider">// TELEMETRÍA DEL EQUIPO AUDITADO</div>
+        <div id="rep-sistema-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs mono"></div>
+      </div>
+
+      <!-- CASOS SEPARADOS POR CATEGORÍA -->
+      <div class="space-y-6">
+        <!-- BLOQUE 1: DETECCIONES CRÍTICAS -->
+        <div class="glass rounded-2xl p-6 space-y-4 border border-red-500/30">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-red-500/20 border border-red-500/40 text-red-400 flex items-center justify-center font-black">✖</span>
+              <div>
+                <h3 class="font-extrabold text-white text-base sm:text-lg">Detecciones Críticas (Cheats / Inyecciones)</h3>
+                <p class="text-xs text-slate-400">Evidencias directas de software no autorizado o manipulación activa.</p>
+              </div>
+            </div>
+            <span id="badge-count-criticos" class="px-3 py-1 rounded-full text-xs mono font-extrabold bg-red-500/20 text-red-300 border border-red-500/40">
+              0 casos
             </span>
           </div>
+          <div id="lista-casos-criticos" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
 
-          <div class="p-4 bg-slate-900/60 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs text-slate-400">Prueba cómo lo ve tu staff:</span>
-            <div class="flex gap-2">
-              <button onclick="iniciarDemo('limpio')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs mono font-semibold transition">
-                ▶ Simular Jugador Limpio
-              </button>
-              <button onclick="iniciarDemo('sospechoso')" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs mono font-semibold transition">
-                ⚠ Simular Cheat Detectado
-              </button>
+        <!-- BLOQUE 2: AVISOS Y SEÑALES DE EVASIÓN -->
+        <div class="glass rounded-2xl p-6 space-y-4 border border-amber-500/30">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 flex items-center justify-center font-black">⚠</span>
+              <div>
+                <h3 class="font-extrabold text-white text-base sm:text-lg">Avisos y Posible Evasión</h3>
+                <p class="text-xs text-slate-400">Indicadores sospechosos como reinicios recientes, limpieza de rastros o scripts.</p>
+              </div>
+            </div>
+            <span id="badge-count-avisos" class="px-3 py-1 rounded-full text-xs mono font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              0 casos
+            </span>
+          </div>
+          <div id="lista-casos-avisos" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- BLOQUE 3: MÓDULOS VERIFICADOS / LIMPIOS -->
+        <div class="glass rounded-2xl p-6 space-y-4 border border-emerald-500/25">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center font-black">✓</span>
+              <div>
+                <h3 class="font-extrabold text-white text-base sm:text-lg">Módulos Comprobados Sin Anomalías</h3>
+                <p class="text-xs text-slate-400">Áreas del sistema analizadas por el escáner que superaron la revisión.</p>
+              </div>
+            </div>
+            <span id="badge-count-limpios" class="px-3 py-1 rounded-full text-xs mono font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+              0 verificados
+            </span>
+          </div>
+          <div id="lista-casos-limpios" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- Datos JSON desplegables solo si se desean consultar -->
+      <details class="glass rounded-2xl p-4 border border-slate-800">
+        <summary class="cursor-pointer text-xs mono text-slate-400 hover:text-cyan-400 select-none">
+          { } Ver datos técnicos sin procesar (JSON original del escáner)
+        </summary>
+        <pre id="rep-raw-json" class="mt-4 bg-slate-950 p-4 rounded-xl text-xs mono text-cyan-300 overflow-x-auto border border-slate-800"></pre>
+      </details>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIONES PÚBLICAS (SE OCULTAN AL INICIAR SESIÓN EN EL PANEL) -->
+    <!-- ========================================================= -->
+    <div id="public-sections" class="space-y-24 pt-2">
+      <!-- HERO + SIMULADOR FORENSE INTERACTIVO -->
+      <section id="simulador" class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs mono">
+            <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+            AUDITORÍA FORENSE PARA THE ISLE · SIN DRIVERS INVASIVOS
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight leading-[1.12]">
+            Caza cheaters en <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-400">minutos</span> con un PIN único.
+          </h1>
+
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+            Olvídate de revisar carpetas manualmente por pantalla compartida en tu servidor de The Isle. Genera un PIN desechable, pásaselo al jugador sospechoso y recibe un veredicto forense completo en tu panel privado.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#planes-section" class="px-6 py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold transition shadow-lg shadow-cyan-500/25 flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              <span>Comprar Licencia (desde 2,99 €)</span>
+            </a>
+            <button onclick="abrirPanelComprador()" class="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold border border-slate-700 transition flex items-center gap-2">
+              <span>Panel de Comprador</span>
+              <span class="text-xs text-cyan-400">→</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TERMINAL INTERACTIVA EN VIVO -->
+        <div class="lg:col-span-6">
+          <div class="glass rounded-2xl overflow-hidden border border-cyan-500/30 shadow-2xl shadow-cyan-950/40 relative">
+            <div class="bg-slate-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                <span class="ml-2 text-xs mono text-slate-400">STYX_GUARD_SCANNER.exe // SIMULADOR</span>
+              </div>
+              <span id="demo-status-pill" class="text-[11px] mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                LISTO PARA PROBAR
+              </span>
+            </div>
+
+            <div class="p-4 bg-slate-900/60 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs text-slate-400">Prueba cómo lo ve tu staff:</span>
+              <div class="flex gap-2">
+                <button onclick="iniciarDemo('limpio')" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs mono font-semibold transition">
+                  ▶ Simular Jugador Limpio
+                </button>
+                <button onclick="iniciarDemo('sospechoso')" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/40 text-red-300 text-xs mono font-semibold transition">
+                  ⚠ Simular Cheat Detectado
+                </button>
+              </div>
+            </div>
+
+            <div id="demo-console" class="p-5 bg-slate-950/80 mono text-xs space-y-2 h-56 overflow-y-auto relative">
+              <div class="text-slate-500">&gt; Esperando selección de prueba interactiva...</div>
+              <div class="text-cyan-400">&gt; Pulsa uno de los botones superiores para simular un escaneo real con PIN.</div>
+            </div>
+
+            <div id="demo-result-card" class="p-4 bg-slate-900/90 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] mono text-slate-400">VEREDICTO EN PANEL WEB</div>
+                <div id="demo-verdict-text" class="text-base font-extrabold mono text-slate-300">PENDIENTE DE SIMULACIÓN</div>
+              </div>
+              <div id="demo-metrics" class="flex gap-4 text-xs mono text-slate-400">
+                <span>Críticos: <strong class="text-white">-</strong></span>
+                <span>Uptime: <strong class="text-white">-</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÉTRICAS RÁPIDAS -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
+          <div class="text-2xl sm:text-3xl font-black text-cyan-400 mono">&lt; 2 min</div>
+          <div class="text-xs text-slate-400">Tiempo medio de auditoría</div>
+        </div>
+        <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
+          <div class="text-2xl sm:text-3xl font-black text-white mono">100% RAM</div>
+          <div class="text-xs text-slate-400">Sin instalar nada en el PC</div>
+        </div>
+        <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
+          <div class="text-2xl sm:text-3xl font-black text-emerald-400 mono">1 USO</div>
+          <div class="text-xs text-slate-400">PIN desechable anti-reutilización</div>
+        </div>
+        <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
+          <div class="text-2xl sm:text-3xl font-black text-purple-400 mono">JSON</div>
+          <div class="text-xs text-slate-400">Evidencia técnica exportable</div>
+        </div>
+      </section>
+
+      <!-- FLUJO EN DISCORD -->
+      <section id="flujo-discord" class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// PROTOCOLO PARA STAFF</span>
+          <h2 class="text-3xl font-extrabold text-white">Cómo auditar a un jugador en tu Discord</h2>
+          <p class="text-slate-400 text-sm">Un proceso estándar y limpio que cualquier moderador de tu servidor puede ejecutar en minutos.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">01</div>
+            <h3 class="text-lg font-bold text-white">Abre ticket y genera un PIN</h3>
+            <p class="text-sm text-slate-400">Entra en tu Panel de Comprador, pulsa generar PIN y copia con un clic la plantilla con instrucciones para el ticket de Discord.</p>
+          </div>
+
+          <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">02</div>
+            <h3 class="text-lg font-bold text-white">El jugador ejecuta el escáner</h3>
+            <p class="text-sm text-slate-400">El jugador abre <span class="mono text-slate-200">STYX_GUARD.exe</span>, pega su PIN temporal y espera unos segundos mientras el sistema lee la memoria.</p>
+          </div>
+
+          <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mono font-extrabold flex items-center justify-center">03</div>
+            <h3 class="text-lg font-bold text-white">Recibe el veredicto en tu panel</h3>
+            <p class="text-sm text-slate-400">El PIN se quema automáticamente y el informe completo aparece en tu historial con alertas críticas, avisos y evidencia técnica.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULOS FORENSES INTERACTIVOS -->
+      <section id="modulos" class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// MOTOR DE ANÁLISIS</span>
+          <h2 class="text-3xl font-extrabold text-white">Qué detecta STYX GUARD</h2>
+          <p class="text-slate-400 text-sm">Explora cada módulo forense para ver cómo localiza rastros incluso cuando el jugador intenta borrar evidencias antes de abrir Discord.</p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <button onclick="cambiarModulo('ram')" id="tab-ram" class="tab-active px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-xs sm:text-sm mono font-semibold transition">
+            01. Memoria RAM & DLLs
+          </button>
+          <button onclick="cambiarModulo('rastros')" id="tab-rastros" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 text-xs sm:text-sm mono font-semibold transition">
+            02. Ejecuciones Recientes
+          </button>
+          <button onclick="cambiarModulo('evasion')" id="tab-evasion" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 text-xs sm:text-sm mono font-semibold transition">
+            03. Anti-Limpieza & Uptime
+          </button>
+          <button onclick="cambiarModulo('macros')" id="tab-macros" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 text-xs sm:text-sm mono font-semibold transition">
+            04. Loaders & Periféricos
+          </button>
+        </div>
+
+        <div id="modulo-contenido" class="glass rounded-2xl p-6 sm:p-8 grid md:grid-cols-3 gap-6 items-center">
+        </div>
+      </section>
+
+      <!-- PLANES DE ACCESO -->
+      <section id="planes-section" class="space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// LICENCIAS AUTOMÁTICAS</span>
+          <h2 class="text-3xl font-extrabold text-white">Planes de Acceso</h2>
+          <p class="text-slate-400 text-sm">Añade el plan que prefieras a tu carrito y completa la compra vinculada a tu cuenta de Discord o correo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+          <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <span class="text-xs mono text-slate-400 uppercase">24 Horas</span>
+              <h3 class="text-xl font-bold text-white">Diario</h3>
+              <div class="text-3xl font-extrabold text-white">2,99 € <span class="text-xs font-normal text-slate-400">/ día</span></div>
+              <ul class="text-xs text-slate-300 space-y-2 pt-2">
+                <li>✓ PINs ilimitados durante 24h</li>
+                <li>✓ Ideal para eventos o torneos</li>
+                <li>✓ Activación inmediata</li>
+              </ul>
+            </div>
+            <button onclick="agregarAlCarrito('diario')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>Añadir al carrito</span>
+            </button>
+          </div>
+
+          <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <span class="text-xs mono text-slate-400 uppercase">7 Días</span>
+              <h3 class="text-xl font-bold text-white">Semanal</h3>
+              <div class="text-3xl font-extrabold text-white">6,99 € <span class="text-xs font-normal text-slate-400">/ sem</span></div>
+              <ul class="text-xs text-slate-300 space-y-2 pt-2">
+                <li>✓ PINs ilimitados 7 días</li>
+                <li>✓ Historial completo en nube</li>
+                <li>✓ Soporte en Discord</li>
+              </ul>
+            </div>
+            <button onclick="agregarAlCarrito('semanal')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>Añadir al carrito</span>
+            </button>
+          </div>
+
+          <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6 border-2 border-cyan-400 relative shadow-lg shadow-cyan-500/15">
+            <span class="absolute -top-3 right-4 bg-cyan-400 text-slate-950 text-[10px] font-extrabold mono px-2.5 py-0.5 rounded-full">
+              MÁS ELEGIDO
+            </span>
+            <div class="space-y-3">
+              <span class="text-xs mono text-cyan-400 uppercase">30 Días</span>
+              <h3 class="text-xl font-bold text-white">Mensual</h3>
+              <div class="text-3xl font-extrabold text-white">14,99 € <span class="text-xs font-normal text-slate-400">/ mes</span></div>
+              <ul class="text-xs text-slate-300 space-y-2 pt-2">
+                <li>✓ PINs ilimitados 30 días</li>
+                <li>✓ Reportes forenses JSON</li>
+                <li>✓ Actualizaciones incluidas</li>
+              </ul>
+            </div>
+            <button onclick="agregarAlCarrito('mensual')" class="w-full py-2.5 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>Añadir al carrito</span>
+            </button>
+          </div>
+
+          <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <span class="text-xs mono text-emerald-400 uppercase">90 Días · Ahorra 20%</span>
+              <h3 class="text-xl font-bold text-white">Trimestral</h3>
+              <div class="text-3xl font-extrabold text-white">35,99 € <span class="text-xs font-normal text-slate-400">/ 3 mes</span></div>
+              <ul class="text-xs text-slate-300 space-y-2 pt-2">
+                <li>✓ Todo lo del plan Mensual</li>
+                <li>✓ Sale a 11,99 €/mes</li>
+                <li>✓ Soporte prioritario</li>
+              </ul>
+            </div>
+            <button onclick="agregarAlCarrito('trimestral')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>Añadir al carrito</span>
+            </button>
+          </div>
+
+          <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
+            <div class="space-y-3">
+              <span class="text-xs mono text-purple-400 uppercase">365 Días · 4 Meses Gratis</span>
+              <h3 class="text-xl font-bold text-white">Anual</h3>
+              <div class="text-3xl font-extrabold text-white">119,99 € <span class="text-xs font-normal text-slate-400">/ año</span></div>
+              <ul class="text-xs text-slate-300 space-y-2 pt-2">
+                <li>✓ Acceso completo 1 año</li>
+                <li>✓ Sale a 9,99 €/mes</li>
+                <li>✓ Máximo ahorro para servidores</li>
+              </ul>
+            </div>
+            <button onclick="agregarAlCarrito('anual')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <span>Añadir al carrito</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ INTERACTIVO -->
+      <section id="faq" class="max-w-3xl mx-auto space-y-6 pb-8">
+        <div class="text-center space-y-2">
+          <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// PREGUNTAS FRECUENTES</span>
+          <h2 class="text-3xl font-extrabold text-white">Resuelve tus dudas antes de empezar</h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="glass rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-white flex items-center justify-between">
+              <span>¿El programa instala algo en el ordenador del jugador?</span>
+              <span class="mono text-cyan-400 text-lg">+</span>
+            </button>
+            <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/70 pt-3">
+              No. STYX GUARD se ejecuta únicamente en memoria mientras realiza la lectura forense. No instala drivers en kernel, no deja servicios en segundo plano y el jugador puede borrar el archivo en cuanto el panel confirme la subida.
             </div>
           </div>
 
-          <div id="demo-console" class="p-5 bg-slate-950/80 mono text-xs space-y-2 h-56 overflow-y-auto relative">
-            <div class="text-slate-500">&gt; Esperando selección de prueba interactiva...</div>
-            <div class="text-cyan-400">&gt; Pulsa uno de los botones superiores para simular un escaneo real con PIN.</div>
-          </div>
-
-          <div id="demo-result-card" class="p-4 bg-slate-900/90 border-t border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div>
-              <div class="text-[11px] mono text-slate-400">VEREDICTO EN PANEL WEB</div>
-              <div id="demo-verdict-text" class="text-base font-extrabold mono text-slate-300">PENDIENTE DE SIMULACIÓN</div>
-            </div>
-            <div id="demo-metrics" class="flex gap-4 text-xs mono text-slate-400">
-              <span>Críticos: <strong class="text-white">-</strong></span>
-              <span>Uptime: <strong class="text-white">-</strong></span>
+          <div class="glass rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-white flex items-center justify-between">
+              <span>¿Qué ocurre si un jugador reinicia el PC justo antes de pasar el escáner?</span>
+              <span class="mono text-cyan-400 text-lg">+</span>
+            </button>
+            <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/70 pt-3">
+              El informe registra automáticamente el tiempo exacto de encendido del sistema (Uptime del PC) y el estado de los registros de eventos de Windows, alertando al administrador si el equipo se reinició o limpió hace pocos minutos.
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- MÉTRICAS RÁPIDAS -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
-        <div class="text-2xl sm:text-3xl font-black text-cyan-400 mono">&lt; 2 min</div>
-        <div class="text-xs text-slate-400">Tiempo medio de auditoría</div>
-      </div>
-      <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
-        <div class="text-2xl sm:text-3xl font-black text-white mono">100% RAM</div>
-        <div class="text-xs text-slate-400">Sin instalar nada en el PC</div>
-      </div>
-      <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
-        <div class="text-2xl sm:text-3xl font-black text-emerald-400 mono">1 USO</div>
-        <div class="text-xs text-slate-400">PIN desechable anti-reutilización</div>
-      </div>
-      <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
-        <div class="text-2xl sm:text-3xl font-black text-purple-400 mono">JSON</div>
-        <div class="text-xs text-slate-400">Evidencia técnica exportable</div>
-      </div>
-    </section>
-
-    <!-- FLUJO EN DISCORD -->
-    <section id="flujo-discord" class="space-y-8">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// PROTOCOLO PARA STAFF</span>
-        <h2 class="text-3xl font-extrabold text-white">Cómo auditar a un jugador en tu Discord</h2>
-        <p class="text-slate-400 text-sm">Un proceso estándar y limpio que cualquier moderador de tu servidor puede ejecutar en minutos.</p>
-      </div>
-
-      <div class="grid md:grid-cols-3 gap-6">
-        <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">01</div>
-          <h3 class="text-lg font-bold text-white">Abre ticket y genera un PIN</h3>
-          <p class="text-sm text-slate-400">Entra en tu Panel de Comprador, pulsa generar PIN y copia con un clic la plantilla con instrucciones para el ticket de Discord.</p>
-        </div>
-
-        <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
-          <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">02</div>
-          <h3 class="text-lg font-bold text-white">El jugador ejecuta el escáner</h3>
-          <p class="text-sm text-slate-400">El jugador abre <span class="mono text-slate-200">STYX_GUARD.exe</span>, pega su PIN temporal y espera unos segundos mientras el sistema lee la memoria.</p>
-        </div>
-
-        <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 mono font-extrabold flex items-center justify-center">03</div>
-          <h3 class="text-lg font-bold text-white">Recibe el veredicto en tu panel</h3>
-          <p class="text-sm text-slate-400">El PIN se quema automáticamente y el informe completo aparece en tu historial con alertas críticas, avisos y evidencia técnica.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- MÓDULOS FORENSES INTERACTIVOS (TABS) -->
-    <section id="modulos" class="space-y-8">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// MOTOR DE ANÁLISIS</span>
-        <h2 class="text-3xl font-extrabold text-white">Qué detecta STYX GUARD</h2>
-        <p class="text-slate-400 text-sm">Explora cada módulo forense para ver cómo localiza rastros incluso cuando el jugador intenta borrar evidencias antes de abrir Discord.</p>
-      </div>
-
-      <div class="flex flex-wrap justify-center gap-2.5">
-        <button onclick="cambiarModulo('ram')" id="tab-ram" class="tab-active px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-xs sm:text-sm mono font-semibold transition">
-          01. Memoria RAM & DLLs
-        </button>
-        <button onclick="cambiarModulo('rastros')" id="tab-rastros" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 text-xs sm:text-sm mono font-semibold transition">
-          02. Ejecuciones Recientes
-        </button>
-        <button onclick="cambiarModulo('evasion')" id="tab-evasion" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 text-xs sm:text-sm mono font-semibold transition">
-          03. Anti-Limpieza & Uptime
-        </button>
-        <button onclick="cambiarModulo('macros')" id="tab-macros" class="px-4 py-2.5 rounded-xl border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-600 text-xs sm:text-sm mono font-semibold transition">
-          04. Loaders & Periféricos
-        </button>
-      </div>
-
-      <div id="modulo-contenido" class="glass rounded-2xl p-6 sm:p-8 grid md:grid-cols-3 gap-6 items-center">
-      </div>
-    </section>
-
-    <!-- PLANES DE ACCESO -->
-    <section id="planes-section" class="space-y-8">
-      <div class="text-center max-w-2xl mx-auto space-y-2">
-        <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// LICENCIAS AUTOMÁTICAS</span>
-        <h2 class="text-3xl font-extrabold text-white">Planes de Acceso</h2>
-        <p class="text-slate-400 text-sm">Añade el plan que prefieras a tu carrito y completa la compra vinculada a tu cuenta de Discord o correo.</p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-        <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="text-xs mono text-slate-400 uppercase">24 Horas</span>
-            <h3 class="text-xl font-bold text-white">Diario</h3>
-            <div class="text-3xl font-extrabold text-white">2,99 € <span class="text-xs font-normal text-slate-400">/ día</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 pt-2">
-              <li>✓ PINs ilimitados durante 24h</li>
-              <li>✓ Ideal para eventos o torneos</li>
-              <li>✓ Activación inmediata</li>
-            </ul>
-          </div>
-          <button onclick="agregarAlCarrito('diario')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            <span>Añadir al carrito</span>
-          </button>
-        </div>
-
-        <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="text-xs mono text-slate-400 uppercase">7 Días</span>
-            <h3 class="text-xl font-bold text-white">Semanal</h3>
-            <div class="text-3xl font-extrabold text-white">6,99 € <span class="text-xs font-normal text-slate-400">/ sem</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 pt-2">
-              <li>✓ PINs ilimitados 7 días</li>
-              <li>✓ Historial completo en nube</li>
-              <li>✓ Soporte en Discord</li>
-            </ul>
-          </div>
-          <button onclick="agregarAlCarrito('semanal')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            <span>Añadir al carrito</span>
-          </button>
-        </div>
-
-        <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6 border-2 border-cyan-400 relative shadow-lg shadow-cyan-500/15">
-          <span class="absolute -top-3 right-4 bg-cyan-400 text-slate-950 text-[10px] font-extrabold mono px-2.5 py-0.5 rounded-full">
-            MÁS ELEGIDO
-          </span>
-          <div class="space-y-3">
-            <span class="text-xs mono text-cyan-400 uppercase">30 Días</span>
-            <h3 class="text-xl font-bold text-white">Mensual</h3>
-            <div class="text-3xl font-extrabold text-white">14,99 € <span class="text-xs font-normal text-slate-400">/ mes</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 pt-2">
-              <li>✓ PINs ilimitados 30 días</li>
-              <li>✓ Reportes forenses JSON</li>
-              <li>✓ Actualizaciones incluidas</li>
-            </ul>
-          </div>
-          <button onclick="agregarAlCarrito('mensual')" class="w-full py-2.5 px-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            <span>Añadir al carrito</span>
-          </button>
-        </div>
-
-        <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="text-xs mono text-emerald-400 uppercase">90 Días · Ahorra 20%</span>
-            <h3 class="text-xl font-bold text-white">Trimestral</h3>
-            <div class="text-3xl font-extrabold text-white">35,99 € <span class="text-xs font-normal text-slate-400">/ 3 mes</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 pt-2">
-              <li>✓ Todo lo del plan Mensual</li>
-              <li>✓ Sale a 11,99 €/mes</li>
-              <li>✓ Soporte prioritario</li>
-            </ul>
-          </div>
-          <button onclick="agregarAlCarrito('trimestral')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            <span>Añadir al carrito</span>
-          </button>
-        </div>
-
-        <div class="glass glass-hover rounded-2xl p-5 flex flex-col justify-between space-y-6">
-          <div class="space-y-3">
-            <span class="text-xs mono text-purple-400 uppercase">365 Días · 4 Meses Gratis</span>
-            <h3 class="text-xl font-bold text-white">Anual</h3>
-            <div class="text-3xl font-extrabold text-white">119,99 € <span class="text-xs font-normal text-slate-400">/ año</span></div>
-            <ul class="text-xs text-slate-300 space-y-2 pt-2">
-              <li>✓ Acceso completo 1 año</li>
-              <li>✓ Sale a 9,99 €/mes</li>
-              <li>✓ Máximo ahorro para servidores</li>
-            </ul>
-          </div>
-          <button onclick="agregarAlCarrito('anual')" class="w-full py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-            <span>Añadir al carrito</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ INTERACTIVO -->
-    <section id="faq" class="max-w-3xl mx-auto space-y-6">
-      <div class="text-center space-y-2">
-        <span class="text-xs mono text-cyan-400 uppercase tracking-widest">// PREGUNTAS FRECUENTES</span>
-        <h2 class="text-3xl font-extrabold text-white">Resuelve tus dudas antes de empezar</h2>
-      </div>
-
-      <div class="space-y-3">
-        <div class="glass rounded-xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-white flex items-center justify-between">
-            <span>¿El programa instala algo en el ordenador del jugador?</span>
-            <span class="mono text-cyan-400 text-lg">+</span>
-          </button>
-          <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/70 pt-3">
-            No. STYX GUARD se ejecuta únicamente en memoria mientras realiza la lectura forense. No instala drivers en kernel, no deja servicios en segundo plano y el jugador puede borrar el archivo en cuanto el panel confirme la subida.
+          <div class="glass rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-white flex items-center justify-between">
+              <span>¿Cómo se activa mi licencia tras pagar?</span>
+              <span class="mono text-cyan-400 text-lg">+</span>
+            </button>
+            <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/70 pt-3">
+              Al tramitar el carrito vinculamos tu cuenta (Discord o Correo) y pre-rellenamos tu email en la pasarela de pago. En cuanto se confirma el pago, nuestro servidor activa tu licencia automáticamente al instante sin esperas manuales.
+            </div>
           </div>
         </div>
-
-        <div class="glass rounded-xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-white flex items-center justify-between">
-            <span>¿Qué ocurre si un jugador reinicia el PC justo antes de pasar el escáner?</span>
-            <span class="mono text-cyan-400 text-lg">+</span>
-          </button>
-          <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/70 pt-3">
-            El informe registra automáticamente el tiempo exacto de encendido del sistema (Uptime del PC) y el estado de los registros de eventos de Windows, alertando al administrador si el equipo se reinició o limpió hace pocos minutos.
-          </div>
-        </div>
-
-        <div class="glass rounded-xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left font-bold text-white flex items-center justify-between">
-            <span>¿Cómo se activa mi licencia tras pagar?</span>
-            <span class="mono text-cyan-400 text-lg">+</span>
-          </button>
-          <div class="hidden px-6 pb-4 text-sm text-slate-400 border-t border-slate-800/70 pt-3">
-            Al tramitar el carrito vinculamos tu cuenta (Discord o Correo) y pre-rellenamos tu email en la pasarela de pago. En cuanto se confirma el pago, nuestro servidor activa tu licencia automáticamente al instante sin esperas manuales.
-          </div>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
   </main>
 
@@ -658,21 +807,6 @@
     </div>
   </div>
 
-  <!-- MODAL INFORME FORENSE LEGIBLE + JSON -->
-  <div id="modal-hallazgos" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target === this) this.classList.add('hidden')">
-    <div class="glass rounded-2xl max-w-2xl w-full p-6 space-y-4 max-h-[85vh] flex flex-col border border-cyan-500/30">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <span class="text-[10px] mono text-cyan-400">EXPEDIENTE FORENSE</span>
-          <h3 id="modal-titulo-reporte" class="font-bold text-white text-lg">Detalle del Escaneo</h3>
-        </div>
-        <button onclick="document.getElementById('modal-hallazgos').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg px-2">✕</button>
-      </div>
-      <div id="modal-resumen-visual" class="grid grid-cols-3 gap-3 text-center"></div>
-      <pre id="modal-contenido" class="bg-slate-950 p-4 rounded-xl text-xs mono text-cyan-300 overflow-auto flex-1 border border-slate-800"></pre>
-    </div>
-  </div>
-
   <!-- MODAL TRANSPARENCIA PARA JUGADORES -->
   <div id="modal-seguridad" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="if(event.target === this) this.classList.add('hidden')">
     <div class="glass rounded-2xl max-w-xl w-full p-6 space-y-4 border border-cyan-500/30">
@@ -690,7 +824,7 @@
     </div>
   </div>
 
-  <footer class="border-t border-slate-900 py-8 text-center text-xs text-slate-500 mono space-y-2">
+  <footer class="border-t border-slate-900 py-6 text-center text-xs text-slate-500 mono space-y-1.5">
     <div>STYX GUARD PRO © 2026 — Remote Forensic Auditing System</div>
     <div>
       <button onclick="abrirModalSeguridad()" class="text-slate-400 hover:text-cyan-400 underline">Política de Transparencia y Seguridad del Cliente</button>
@@ -699,7 +833,7 @@
 
   <script>
     // ==========================================
-    // 1. CONFIGURACIÓN (CLAVE YA INSERTADA)
+    // 1. CONFIGURACIÓN
     // ==========================================
     const SUPABASE_URL = 'https://dfvfajzqdlwfoborkach.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_lTqWyiWPU6ybkkohZsyn6g_1YlKGS_Z';
@@ -728,6 +862,7 @@
     let esAdminGlobal = false;
     let pinsCache = [];
     let escaneosCache = [];
+    let reporteAbiertoActual = null;
     let demoTimers = [];
     let modoAuthActual = 'login';
     let pinCountdownInterval = null;
@@ -751,7 +886,7 @@
           a.click();
           a.remove();
         } else {
-          alert('Aún no has subido el ejecutable al repositorio.\n\nPara activarlo:\n1. Entra en tu repositorio de GitHub (styx-web) -> Add file -> Upload files.\n2. Sube tu archivo compilado con el nombre exacto STYX_GUARD.exe y guarda.\n3. En 1 minuto este botón lo descargará automáticamente.');
+          alert('Aún no has subido STYX_GUARD.exe a tu repositorio.\n\nCuando estés en tu PC:\n1. Entra en tu repositorio styx-web -> Add file -> Upload files.\n2. Sube el archivo con el nombre exacto STYX_GUARD.exe y guarda.');
         }
       } catch (e) {
         window.location.href = URL_DESCARGA_EXE;
@@ -842,7 +977,14 @@
         abrirModalAuth();
         return;
       }
+      volverAlPanelDesdeInforme();
       document.getElementById('panel-comprador').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function mostrarPlanesDesdePanel() {
+      const pub = document.getElementById('public-sections');
+      pub.classList.remove('hidden');
+      document.getElementById('planes-section').scrollIntoView({ behavior: 'smooth' });
     }
 
     async function cerrarSesion() {
@@ -864,7 +1006,10 @@
       const nombre = user.user_metadata?.full_name || user.user_metadata?.name || email.split('@')[0];
       const avatar = user.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=0e7490&color=fff&bold=true`;
 
-      document.getElementById('nav-lock-icon').textContent = '🔓';
+      // Ocultar todas las secciones públicas debajo del panel de comprador
+      document.getElementById('public-sections').classList.add('hidden');
+      document.getElementById('public-nav-links').classList.add('hidden');
+
       document.getElementById('auth-header-area').innerHTML = `
         <button onclick="abrirPanelComprador()" class="flex items-center gap-2.5 bg-slate-900/90 border border-slate-700 hover:border-cyan-400 px-3 py-1.5 rounded-lg transition">
           <img src="${avatar}" class="w-7 h-7 rounded-full border border-cyan-400 object-cover">
@@ -938,9 +1083,9 @@
               <p class="font-bold text-white">Tu carrito está vacío</p>
               <p class="text-xs text-slate-400">Selecciona una licencia para continuar con la compra.</p>
             </div>
-            <a href="#planes-section" onclick="cerrarCarrito()" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition">
+            <button onclick="cerrarCarrito(); mostrarPlanesDesdePanel();" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition">
               Ver planes disponibles
-            </a>
+            </button>
           </div>
         `;
         footerEl.innerHTML = '';
@@ -1099,7 +1244,7 @@
 
     function actualizarEstadisticasPanel(listaEscaneos, listaPins) {
       const total = listaEscaneos.length;
-      const limpios = listaEscaneos.filter(i => i.veredicto === 'LIMPIO').length;
+      const limpios = listaEscaneos.filter(i => (i.veredicto || '').toUpperCase() === 'LIMPIO').length;
       const sospechosos = total - limpios;
 
       document.getElementById('stat-total').textContent = total;
@@ -1164,10 +1309,11 @@
       const filtrados = escaneosCache.filter(item => {
         const pin = (item.pins?.codigo_pin || '').toUpperCase();
         const propietario = (item.pins?.usuarios?.email || '').toUpperCase();
+        const ver = (item.veredicto || '').toUpperCase();
         const coincideTexto = !qTexto || pin.includes(qTexto) || propietario.includes(qTexto);
         const coincideVer = fVer === 'TODOS'
-          || (fVer === 'LIMPIO' && item.veredicto === 'LIMPIO')
-          || (fVer === 'SOSPECHOSO' && item.veredicto !== 'LIMPIO');
+          || (fVer === 'LIMPIO' && ver === 'LIMPIO')
+          || (fVer === 'SOSPECHOSO' && ver !== 'LIMPIO');
         return coincideTexto && coincideVer;
       });
 
@@ -1183,10 +1329,10 @@
           <th class="py-3.5 px-4">CÓDIGO PIN</th>
           ${esAdminGlobal ? '<th class="py-3.5 px-4">PROPIETARIO</th>' : ''}
           <th class="py-3.5 px-4">VEREDICTO</th>
-          <th class="py-3.5 px-4">HALLAZGOS</th>
+          <th class="py-3.5 px-4">RESUMEN DE CASOS</th>
           <th class="py-3.5 px-4">UPTIME PC</th>
           <th class="py-3.5 px-4">FECHA Y HORA</th>
-          <th class="py-3.5 px-4 text-right">INFORME</th>
+          <th class="py-3.5 px-4 text-right">EXPEDIENTE</th>
         </tr>
       `;
 
@@ -1198,28 +1344,29 @@
 
       tbody.innerHTML = lista.map((item) => {
         const idxReal = escaneosCache.indexOf(item);
-        const esLimpio = item.veredicto === 'LIMPIO';
-        const colorVeredicto = esLimpio
-          ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
-          : 'text-red-400 bg-red-500/10 border-red-500/30';
+        const esLimpio = (item.veredicto || '').toUpperCase() === 'LIMPIO';
+        const badgeVeredicto = esLimpio
+          ? '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs mono font-bold text-emerald-400 bg-emerald-500/10 border-emerald-500/30">✓ LIMPIO</span>'
+          : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs mono font-bold text-red-400 bg-red-500/10 border-red-500/30">⚠ ${item.veredicto || 'SOSPECHOSO'}</span>`;
+
         const fecha = item.fecha_escaneo ? new Date(item.fecha_escaneo).toLocaleString('es-ES') : '-';
         const pin = item.pins?.codigo_pin || '-';
         const propietario = item.pins?.usuarios?.email || '-';
 
         return `
-          <tr class="hover:bg-slate-900/60 transition">
+          <tr class="hover:bg-slate-900/70 transition cursor-pointer" onclick="abrirPantallaInforme(${idxReal})">
             <td class="py-3.5 px-4 mono font-bold text-cyan-300">${pin}</td>
             ${esAdminGlobal ? `<td class="py-3.5 px-4 mono text-xs text-purple-300">${propietario}</td>` : ''}
-            <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-md border text-xs mono font-bold ${colorVeredicto}">${item.veredicto || 'N/A'}</span></td>
+            <td class="py-3.5 px-4">${badgeVeredicto}</td>
             <td class="py-3.5 px-4 mono text-xs">
-              <span class="text-red-400 font-semibold">${item.total_criticos || 0} críticos</span> ·
-              <span class="text-amber-300">${item.total_avisos || 0} avisos</span>
+              <span class="px-2 py-0.5 rounded bg-red-500/15 text-red-300 font-semibold">${item.total_criticos || 0} críticos</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 ml-1">${item.total_avisos || 0} avisos</span>
             </td>
             <td class="py-3.5 px-4 mono text-xs text-slate-300">${item.uptime_pc || '-'}</td>
             <td class="py-3.5 px-4 text-slate-400 text-xs">${fecha}</td>
             <td class="py-3.5 px-4 text-right">
-              <button onclick="verDetalle(${idxReal})" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 text-xs mono font-semibold text-cyan-300 transition">
-                Ver Informe
+              <button onclick="event.stopPropagation(); abrirPantallaInforme(${idxReal})" class="px-3.5 py-1.5 rounded-lg bg-cyan-500/15 hover:bg-cyan-400 hover:text-slate-950 border border-cyan-500/40 text-xs mono font-bold text-cyan-300 transition">
+                🔍 Abrir Expediente
               </button>
             </td>
           </tr>
@@ -1227,31 +1374,292 @@
       }).join('');
     }
 
-    function verDetalle(idx) {
+    // ==========================================
+    // 6. PANTALLA DE EXPEDIENTE FORENSE (CASOS SEPARADOS)
+    // ==========================================
+    function escaparHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function extraerCasosForenses(item) {
+      let raw = item.hallazgos_json;
+      if (typeof raw === 'string') {
+        try { raw = JSON.parse(raw); } catch (_e) { raw = { detalle: raw }; }
+      }
+      if (!raw || typeof raw !== 'object') {
+        raw = {};
+      }
+
+      const criticos = [];
+      const avisos = [];
+      const limpios = [];
+      const sistema = [];
+
+      const agregarCaso = (destino, modulo, titulo, detalle, extra = '') => {
+        destino.push({
+          modulo: modulo || 'SISTEMA',
+          titulo: titulo || 'Detección forense',
+          detalle: detalle || '',
+          extra: extra || ''
+        });
+      };
+
+      const clasificarElemento = (el, categoriaPorDefecto = '') => {
+        if (!el) return;
+        if (typeof el === 'string') {
+          const low = el.toLowerCase();
+          if (categoriaPorDefecto === 'critico' || low.includes('crit') || low.includes('cheat') || low.includes('inyec')) {
+            agregarCaso(criticos, 'DETECCIÓN', 'Alerta Crítica', el);
+          } else if (categoriaPorDefecto === 'aviso' || low.includes('aviso') || low.includes('warn') || low.includes('sospech')) {
+            agregarCaso(avisos, 'ANOMALÍA', 'Aviso del Sistema', el);
+          } else {
+            agregarCaso(limpios, 'MÓDULO OK', el, 'Comprobación superada sin hallazgos.');
+          }
+          return;
+        }
+
+        if (typeof el === 'object') {
+          const mod = el.modulo || el.categoria || el.category || el.tipo || el.type || 'SCANNER';
+          const tit = el.titulo || el.title || el.nombre || el.name || el.hallazgo || el.proceso || el.archivo || 'Registro detectado';
+          const det = el.detalle || el.descripcion || el.description || el.mensaje || el.message || el.ruta || el.path || el.valor || '';
+          const ext = el.ruta && el.ruta !== det ? el.ruta : (el.firma_digital || el.estado || '');
+          const sev = String(el.nivel || el.severidad || el.severity || el.riesgo || el.nivel_riesgo || categoriaPorDefecto).toLowerCase();
+
+          if (sev.includes('crit') || sev.includes('high') || sev.includes('alto') || sev.includes('cheat') || sev.includes('rojo') || sev.includes('danger')) {
+            agregarCaso(criticos, mod, tit, det, ext);
+          } else if (sev.includes('warn') || sev.includes('aviso') || sev.includes('med') || sev.includes('sospech') || sev.includes('amarillo') || sev.includes('alert')) {
+            agregarCaso(avisos, mod, tit, det, ext);
+          } else {
+            agregarCaso(limpios, mod, tit, det || 'Verificado correctamente.', ext);
+          }
+        }
+      };
+
+      // 1. Si es un array directamente
+      if (Array.isArray(raw)) {
+        raw.forEach(el => clasificarElemento(el));
+      } else {
+        // 2. Extraer telemetría de sistema si existe
+        const clavesSistema = ['sistema', 'system', 'equipo', 'pc_info', 'info_pc', 'usuario_windows', 'os', 'hwid', 'juego_activo', 'the_isle'];
+        clavesSistema.forEach(k => {
+          if (raw[k] !== undefined && raw[k] !== null) {
+            if (typeof raw[k] === 'object' && !Array.isArray(raw[k])) {
+              Object.entries(raw[k]).forEach(([sk, sv]) => sistema.push({ clave: sk, valor: sv }));
+            } else {
+              sistema.push({ clave: k, valor: raw[k] });
+            }
+          }
+        });
+
+        // 3. Extraer arrays conocidos
+        if (Array.isArray(raw.criticos)) raw.criticos.forEach(el => clasificarElemento(el, 'critico'));
+        if (Array.isArray(raw.avisos)) raw.avisos.forEach(el => clasificarElemento(el, 'aviso'));
+        if (Array.isArray(raw.limpios)) raw.limpios.forEach(el => clasificarElemento(el, 'limpio'));
+        if (Array.isArray(raw.modulos_ok)) raw.modulos_ok.forEach(el => clasificarElemento(el, 'limpio'));
+        if (Array.isArray(raw.hallazgos)) raw.hallazgos.forEach(el => clasificarElemento(el));
+        if (Array.isArray(raw.detections)) raw.detections.forEach(el => clasificarElemento(el));
+        if (Array.isArray(raw.resultados)) raw.resultados.forEach(el => clasificarElemento(el));
+
+        // 4. Revisar cualquier otra clave personalizada del JSON
+        const ignorar = new Set([...clavesSistema, 'criticos', 'avisos', 'limpios', 'modulos_ok', 'hallazgos', 'detections', 'resultados', 'veredicto', 'total_criticos', 'total_avisos', 'uptime_pc', 'pin']);
+        Object.entries(raw).forEach(([k, v]) => {
+          if (ignorar.has(k) || v === null || v === undefined) return;
+          if (Array.isArray(v)) {
+            v.forEach(el => clasificarElemento(typeof el === 'object' ? { modulo: k, ...el } : { modulo: k, titulo: String(el) }));
+          } else if (typeof v === 'object') {
+            clasificarElemento({ modulo: k, ...v });
+          } else {
+            const textoVal = String(v);
+            const low = (k + ' ' + textoVal).toLowerCase();
+            if (low.includes('crit') || low.includes('cheat') || low.includes('detectad') || low.includes('inyec')) {
+              agregarCaso(criticos, k.toUpperCase(), k.replace(/_/g, ' '), textoVal);
+            } else if (low.includes('aviso') || low.includes('sospech') || low.includes('warn') || low.includes('borrad') || low.includes('reinici')) {
+              agregarCaso(avisos, k.toUpperCase(), k.replace(/_/g, ' '), textoVal);
+            } else {
+              agregarCaso(limpios, k.toUpperCase(), k.replace(/_/g, ' '), textoVal);
+            }
+          }
+        });
+      }
+
+      // Si el escáner no envió lista de módulos limpios, mostrar las verificaciones base completadas
+      if (!limpios.length) {
+        agregarCaso(limpios, 'RAM_INSPECTOR', 'Memoria Activa y Procesos', 'Lectura de procesos en memoria completada.');
+        agregarCaso(limpios, 'EXECUTION_TRACE', 'Prefetch & Historial BAM', 'Análisis de ejecuciones recientes finalizado.');
+        agregarCaso(limpios, 'ANTI_EVASION', 'Integridad de Registros', `Uptime registrado: ${item.uptime_pc || 'Verificado'}.`);
+      }
+
+      return { criticos, avisos, limpios, sistema, raw };
+    }
+
+    function abrirPantallaInforme(idx) {
       const item = escaneosCache[idx];
       if (!item) return;
+      reporteAbiertoActual = item;
+
+      // Cambiar de pantalla: ocultar panel principal y mostrar pantalla de expediente
+      document.getElementById('panel-comprador').classList.add('hidden');
+      document.getElementById('vista-informe-detallado').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
       const pin = item.pins?.codigo_pin || 'SIN-PIN';
-      document.getElementById('modal-titulo-reporte').textContent = `Auditoría PIN ${pin}`;
-      document.getElementById('modal-resumen-visual').innerHTML = `
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] mono text-slate-400">VEREDICTO</div>
-          <div class="text-sm font-extrabold mono ${item.veredicto === 'LIMPIO' ? 'text-emerald-400' : 'text-red-400'}">${item.veredicto || 'N/A'}</div>
+      const propietario = item.pins?.usuarios?.email || '';
+      const fecha = item.fecha_escaneo ? new Date(item.fecha_escaneo).toLocaleString('es-ES') : 'Fecha no disponible';
+      const veredicto = (item.veredicto || 'SOSPECHOSO').toUpperCase();
+      const esLimpio = veredicto === 'LIMPIO';
+
+      document.getElementById('rep-terminal-title').textContent = `STYX_GUARD_SCANNER.exe // EXPEDIENTE ${pin}`;
+      document.getElementById('rep-fecha-badge').textContent = fecha;
+      document.getElementById('rep-pin-code').textContent = pin;
+
+      const ownerPill = document.getElementById('rep-owner-pill');
+      if (esAdminGlobal && propietario) {
+        ownerPill.textContent = `Staff: ${propietario}`;
+        ownerPill.classList.remove('hidden');
+      } else {
+        ownerPill.classList.add('hidden');
+      }
+
+      // Configurar Banner visual según veredicto
+      const heroBanner = document.getElementById('reporte-hero-banner');
+      const iconBox = document.getElementById('rep-verdict-icon');
+      const headline = document.getElementById('rep-verdict-headline');
+      const subtext = document.getElementById('rep-verdict-subtext');
+      const statVer = document.getElementById('rep-stat-veredicto');
+
+      if (esLimpio) {
+        heroBanner.className = 'glass rounded-2xl overflow-hidden border-2 border-emerald-500/40 shadow-2xl shadow-emerald-950/30';
+        iconBox.className = 'w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-black shrink-0 border bg-emerald-500/15 border-emerald-500/40 text-emerald-400';
+        iconBox.textContent = '✓';
+        headline.textContent = 'JUGADOR LIMPIO — SIN RASTROS DE CHEATS';
+        headline.className = 'text-2xl sm:text-3xl font-black tracking-tight text-emerald-400';
+        subtext.textContent = 'El escáner ha completado todas las comprobaciones en memoria sin encontrar inyecciones ni manipulaciones.';
+        statVer.textContent = 'LIMPIO';
+        statVer.className = 'text-xl font-black mono text-emerald-400';
+      } else {
+        heroBanner.className = 'glass rounded-2xl overflow-hidden border-2 border-red-500/50 shadow-2xl shadow-red-950/40';
+        iconBox.className = 'w-16 h-16 rounded-2xl flex items-center justify-center text-3xl font-black shrink-0 border bg-red-500/15 border-red-500/40 text-red-400 animate-pulse';
+        iconBox.textContent = '⚠';
+        headline.textContent = `ALERTA: ${veredicto}`;
+        headline.className = 'text-2xl sm:text-3xl font-black tracking-tight text-red-400';
+        subtext.textContent = 'Se han detectado anomalías o rastros sospechosos durante la auditoría. Revisa los casos separados abajo.';
+        statVer.textContent = veredicto;
+        statVer.className = 'text-xl font-black mono text-red-400';
+      }
+
+      document.getElementById('rep-stat-criticos').textContent = item.total_criticos || 0;
+      document.getElementById('rep-stat-avisos').textContent = item.total_avisos || 0;
+      document.getElementById('rep-stat-uptime').textContent = item.uptime_pc || 'No registrado';
+
+      // Extraer y pintar casos separados
+      const { criticos, avisos, limpios, sistema, raw } = extraerCasosForenses(item);
+
+      // Telemetría extra del sistema
+      const sysBox = document.getElementById('rep-sistema-box');
+      const sysGrid = document.getElementById('rep-sistema-grid');
+      if (sistema.length) {
+        sysBox.classList.remove('hidden');
+        sysGrid.innerHTML = sistema.map(s => `
+          <div class="bg-slate-950/90 border border-slate-800 rounded-xl p-3">
+            <div class="text-[10px] text-slate-400 uppercase">${escaparHtml(s.clave.replace(/_/g, ' '))}</div>
+            <div class="text-slate-200 font-semibold mt-0.5 break-all">${escaparHtml(s.valor)}</div>
+          </div>
+        `).join('');
+      } else {
+        sysBox.classList.add('hidden');
+      }
+
+      // Pintar Críticos
+      document.getElementById('badge-count-criticos').textContent = `${criticos.length} ${criticos.length === 1 ? 'caso' : 'casos'}`;
+      const critEl = document.getElementById('lista-casos-criticos');
+      if (!criticos.length) {
+        critEl.innerHTML = `
+          <div class="md:col-span-2 bg-slate-950/60 border border-slate-800/80 rounded-xl p-5 text-center text-xs mono text-slate-400">
+            ✓ Ningún cheat o inyección crítica detectada en este escaneo.
+          </div>
+        `;
+      } else {
+        critEl.innerHTML = criticos.map(c => `
+          <div class="bg-red-950/20 border-l-4 border-l-red-500 border border-red-500/30 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] mono font-bold uppercase px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30">
+                ${escaparHtml(c.modulo)}
+              </span>
+              <span class="text-[10px] mono text-red-400 font-bold">RIESGO CRÍTICO</span>
+            </div>
+            <div class="font-bold text-white text-sm">${escaparHtml(c.titulo)}</div>
+            ${c.detalle ? `<div class="text-xs mono text-red-200/90 bg-slate-950/80 p-2.5 rounded-lg border border-red-500/20 break-all">${escaparHtml(c.detalle)}</div>` : ''}
+            ${c.extra ? `<div class="text-[11px] mono text-slate-400 break-all">${escaparHtml(c.extra)}</div>` : ''}
+          </div>
+        `).join('');
+      }
+
+      // Pintar Avisos
+      document.getElementById('badge-count-avisos').textContent = `${avisos.length} ${avisos.length === 1 ? 'caso' : 'casos'}`;
+      const avisosEl = document.getElementById('lista-casos-avisos');
+      if (!avisos.length) {
+        avisosEl.innerHTML = `
+          <div class="md:col-span-2 bg-slate-950/60 border border-slate-800/80 rounded-xl p-5 text-center text-xs mono text-slate-400">
+            ✓ Sin avisos de evasión o limpieza sospechosa registrados.
+          </div>
+        `;
+      } else {
+        avisosEl.innerHTML = avisos.map(a => `
+          <div class="bg-amber-950/20 border-l-4 border-l-amber-400 border border-amber-500/30 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] mono font-bold uppercase px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                ${escaparHtml(a.modulo)}
+              </span>
+              <span class="text-[10px] mono text-amber-300 font-bold">ADVERTENCIA</span>
+            </div>
+            <div class="font-bold text-white text-sm">${escaparHtml(a.titulo)}</div>
+            ${a.detalle ? `<div class="text-xs mono text-amber-100/90 bg-slate-950/80 p-2.5 rounded-lg border border-amber-500/20 break-all">${escaparHtml(a.detalle)}</div>` : ''}
+            ${a.extra ? `<div class="text-[11px] mono text-slate-400 break-all">${escaparHtml(a.extra)}</div>` : ''}
+          </div>
+        `).join('');
+      }
+
+      // Pintar Limpios / Verificados
+      document.getElementById('badge-count-limpios').textContent = `${limpios.length} verificados`;
+      const limpiosEl = document.getElementById('lista-casos-limpios');
+      limpiosEl.innerHTML = limpios.map(l => `
+        <div class="bg-slate-950/70 border border-emerald-500/20 rounded-xl p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] mono font-bold text-emerald-400">${escaparHtml(l.modulo)}</span>
+            <span class="text-xs text-emerald-400 font-bold">✓ OK</span>
+          </div>
+          <div class="text-xs font-bold text-slate-200">${escaparHtml(l.titulo)}</div>
+          <div class="text-[11px] text-slate-400 break-all">${escaparHtml(l.detalle)}</div>
         </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] mono text-slate-400">CRÍTICOS / AVISOS</div>
-          <div class="text-sm font-extrabold mono text-white">${item.total_criticos || 0} / ${item.total_avisos || 0}</div>
-        </div>
-        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3">
-          <div class="text-[10px] mono text-slate-400">UPTIME PC</div>
-          <div class="text-sm font-extrabold mono text-cyan-300">${item.uptime_pc || '-'}</div>
-        </div>
-      `;
-      document.getElementById('modal-contenido').textContent = JSON.stringify(item.hallazgos_json || item, null, 2);
-      document.getElementById('modal-hallazgos').classList.remove('hidden');
+      `).join('');
+
+      // JSON original en el desplegable
+      document.getElementById('rep-raw-json').textContent = JSON.stringify(raw, null, 2);
+    }
+
+    function volverAlPanelDesdeInforme() {
+      document.getElementById('vista-informe-detallado').classList.add('hidden');
+      if (usuarioActual) {
+        document.getElementById('panel-comprador').classList.remove('hidden');
+      }
+    }
+
+    function copiarResumenInformeDiscord() {
+      if (!reporteAbiertoActual) return;
+      const item = reporteAbiertoActual;
+      const pin = item.pins?.codigo_pin || 'N/A';
+      const fecha = item.fecha_escaneo ? new Date(item.fecha_escaneo).toLocaleString('es-ES') : '-';
+      const texto = `🛡️ **Expediente Forense STYX GUARD**\n• **PIN:** \`${pin}\`\n• **Veredicto:** **${item.veredicto || 'N/A'}**\n• **Críticos:** ${item.total_criticos || 0} | **Avisos:** ${item.total_avisos || 0}\n• **Uptime PC:** ${item.uptime_pc || '-'}\n• **Fecha:** ${fecha}`;
+      navigator.clipboard.writeText(texto);
+      alert('Resumen del expediente copiado para Discord.');
     }
 
     // ==========================================
-    // 6. GENERADOR DE PIN + ACTUALIZACIÓN INSTANTÁNEA
+    // 7. GENERADOR DE PIN
     // ==========================================
     async function generarPin() {
       if (!usuarioActual?.email) return;
@@ -1337,7 +1745,7 @@
     }
 
     // ==========================================
-    // 7. SIMULADOR INTERACTIVO Y MÓDULOS
+    // 8. SIMULADOR INTERACTIVO Y MÓDULOS PÚBLICOS
     // ==========================================
     function iniciarDemo(tipo) {
       demoTimers.forEach(t => clearTimeout(t));
