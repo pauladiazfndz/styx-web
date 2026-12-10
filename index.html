@@ -54,6 +54,7 @@
       </a>
 
       <nav id="public-nav-links" class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
+        <a href="#scanner-inicio" class="text-emerald-400 hover:text-emerald-300 font-semibold transition">Descargar Scanner</a>
         <a href="#simulador" class="hover:text-cyan-400 transition">Demo en Vivo</a>
         <a href="#flujo-discord" class="hover:text-cyan-400 transition">Flujo Discord</a>
         <a href="#modulos" class="hover:text-cyan-400 transition">Detecciones</a>
@@ -88,7 +89,7 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full flex-1">
 
     <!-- ========================================================= -->
-    <!-- PANTALLA 1: PANEL DE COMPRADOR (LIMPIO, SIN SECCIONES DEBAJO) -->
+    <!-- PANTALLA 1: PANEL DE COMPRADOR (SIN TARJETA CLIENTE SCANNER) -->
     <!-- ========================================================= -->
     <section id="panel-comprador" class="hidden space-y-6 pb-8">
       <!-- Cabecera de cuenta -->
@@ -172,97 +173,76 @@
           </div>
           <div class="glass rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <div class="text-[11px] mono text-slate-400">PINS GENERADOS</div>
+              <div class="text-[11px] mono text-slate-400">PINS ACTIVOS (30M)</div>
               <div id="stat-pins" class="text-2xl font-black text-purple-400 mono mt-0.5">0</div>
             </div>
             <div class="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400 font-bold">🔑</div>
           </div>
         </div>
 
-        <!-- Generador PIN + Descarga Cliente -->
-        <div class="grid lg:grid-cols-12 gap-6">
-          <!-- 01. Generador de PIN -->
-          <div class="lg:col-span-7 glass rounded-2xl p-6 space-y-5 border border-cyan-500/25">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2.5">
-                <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 mono text-xs font-bold flex items-center justify-center">01</span>
+        <!-- 01. Generador de PIN (Ancho completo, activo 30 minutos) -->
+        <div class="glass rounded-2xl p-6 space-y-5 border border-cyan-500/25">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 mono text-xs font-bold flex items-center justify-center">01</span>
+              <div>
                 <h3 class="font-bold text-white text-lg">Generador de PIN de Un Solo Uso</h3>
-              </div>
-              <span id="pin-timer" class="text-xs mono px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-cyan-400">
-                Validez: 15:00
-              </span>
-            </div>
-
-            <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <div id="pin-display" class="mono text-2xl sm:text-3xl font-black text-cyan-400 tracking-[0.2em] select-all">
-                STYX-XXXXXX
-              </div>
-              <div class="flex items-center gap-2 w-full sm:w-auto">
-                <button onclick="copiarPin()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs mono font-semibold text-white transition">
-                  Copiar PIN
-                </button>
-                <button onclick="copiarInstruccionTicket()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-xs mono font-semibold text-indigo-300 transition">
-                  Copiar Ticket Discord
-                </button>
+                <p class="text-xs text-slate-400">El jugador deberá introducir este código en la pantalla de inicio para descargar su ejecutable único y ejecutarlo.</p>
               </div>
             </div>
-
-            <button id="btn-generar-pin" onclick="generarPin()" class="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20">
-              + Generar Nuevo PIN de Auditoría
-            </button>
+            <span id="pin-timer" class="text-xs mono px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-cyan-400 font-bold">
+              Duración: 30:00
+            </span>
           </div>
 
-          <!-- 02. Descarga del Scanner (.exe) -->
-          <div class="lg:col-span-5 glass rounded-2xl p-6 flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                  <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 mono text-xs font-bold flex items-center justify-center">02</span>
-                  <h3 class="font-bold text-white text-lg">Cliente Scanner</h3>
-                </div>
-                <span class="text-[11px] mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded">v1.0 x64</span>
-              </div>
-              <p class="text-xs text-slate-400 leading-relaxed">
-                Envía este ejecutable al jugador en Discord. Se ejecuta únicamente en RAM, valida el PIN y sube el reporte cifrado sin instalar nada.
-              </p>
-              <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-3 text-[11px] mono text-slate-400 space-y-1">
-                <div class="flex justify-between"><span>Sistema:</span><span class="text-slate-200">Windows 10 / 11 (64-bit)</span></div>
-                <div class="flex justify-between"><span>Persistencia:</span><span class="text-emerald-400">Cero (Auto-cierre limpio)</span></div>
-              </div>
+          <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div id="pin-display" class="mono text-2xl sm:text-3xl font-black text-cyan-400 tracking-[0.2em] select-all">
+              STYX-XXXXX
             </div>
-
-            <button id="btn-descargar-exe" onclick="descargarClienteExe()" class="w-full text-center py-3.5 rounded-xl bg-slate-800 hover:bg-cyan-400 hover:text-slate-950 border border-cyan-500/40 text-cyan-300 font-bold text-sm transition">
-              ⬇ Descargar STYX_GUARD.exe
-            </button>
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+              <button onclick="copiarPin()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs mono font-semibold text-white transition">
+                Copiar PIN
+              </button>
+              <button onclick="copiarInstruccionTicket()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-xs mono font-semibold text-indigo-300 transition">
+                Copiar Ticket Discord
+              </button>
+            </div>
           </div>
+
+          <button id="btn-generar-pin" onclick="generarPin()" class="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20">
+            + Generar Nuevo PIN de Auditoría (STYX-XXXXX)
+          </button>
         </div>
 
-        <!-- 03. Lista de PINs Generados -->
+        <!-- 02. Lista de PINs Activos (Desaparecen automáticamente a los 30 minutos) -->
         <div class="glass rounded-2xl p-6 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 mono text-xs font-bold flex items-center justify-center">03</span>
-              <h3 id="titulo-tabla-pins" class="font-bold text-white text-lg">Mis PINs Generados</h3>
+              <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 mono text-xs font-bold flex items-center justify-center">02</span>
+              <div>
+                <h3 id="titulo-tabla-pins" class="font-bold text-white text-lg">Mis PINs Generados (Activos 30 min)</h3>
+                <p class="text-xs text-slate-400">Cada PIN permanece visible durante 30 minutos desde su creación y desaparece al cumplirse el tiempo.</p>
+              </div>
             </div>
             <button onclick="refrescarDatos()" class="text-xs mono text-cyan-400 hover:underline">↻ Sincronizar</button>
           </div>
 
-          <div class="overflow-x-auto max-h-64 overflow-y-auto rounded-xl border border-slate-800/80">
+          <div class="overflow-x-auto max-h-72 overflow-y-auto rounded-xl border border-slate-800/80">
             <table class="w-full text-left text-sm">
               <thead id="thead-pins" class="text-xs mono text-slate-400 border-b border-slate-800 bg-slate-950/80 sticky top-0">
               </thead>
               <tbody id="tabla-pins" class="divide-y divide-slate-800/60 bg-slate-950/30">
-                <tr><td colspan="5" class="py-6 text-center text-slate-500">Cargando PINs...</td></tr>
+                <tr><td colspan="6" class="py-6 text-center text-slate-500">Cargando PINs activos...</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- 04. Historial de Auditorías -->
+        <!-- 03. Historial de Auditorías -->
         <div class="glass rounded-2xl p-6 space-y-5">
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 mono text-xs font-bold flex items-center justify-center">04</span>
+              <span class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 mono text-xs font-bold flex items-center justify-center">03</span>
               <div>
                 <h3 id="titulo-tabla-escaneos" class="font-bold text-white text-lg">Historial de Auditorías</h3>
                 <p class="text-xs text-slate-400">Pulsa «Abrir Expediente» en cualquier registro para ver el desglose forense completo.</p>
@@ -318,7 +298,7 @@
             <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
             <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
             <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
-            <span id="rep-terminal-title" class="ml-2 text-xs mono text-slate-400">STYX_GUARD_REPORT // PIN STYX-XXXXXX</span>
+            <span id="rep-terminal-title" class="ml-2 text-xs mono text-slate-400">STYX_GUARD_REPORT // PIN STYX-XXXXX</span>
           </div>
           <span id="rep-fecha-badge" class="text-xs mono text-slate-400">--/--/---- --:--</span>
         </div>
@@ -348,7 +328,7 @@
 
           <div class="bg-slate-950/90 border border-slate-800 rounded-2xl px-5 py-3.5 text-left lg:text-right shrink-0 w-full lg:w-auto">
             <div class="text-[10px] mono text-slate-400 uppercase">CÓDIGO DE AUDITORÍA</div>
-            <div id="rep-pin-code" class="text-2xl font-black mono text-cyan-400 tracking-wider">STYX-XXXXXX</div>
+            <div id="rep-pin-code" class="text-2xl font-black mono text-cyan-400 tracking-wider">STYX-XXXXX</div>
           </div>
         </div>
       </div>
@@ -443,9 +423,9 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- SECCIONES PÚBLICAS (SE OCULTAN AL INICIAR SESIÓN EN EL PANEL) -->
+    <!-- SECCIONES PÚBLICAS (PANTALLA DE INICIO)                   -->
     <!-- ========================================================= -->
-    <div id="public-sections" class="space-y-24 pt-2">
+    <div id="public-sections" class="space-y-20 pt-2">
       <!-- HERO + SIMULADOR FORENSE INTERACTIVO -->
       <section id="simulador" class="grid lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-6 space-y-6">
@@ -522,6 +502,77 @@
         </div>
       </section>
 
+      <!-- TARJETA CLIENTE SCANNER EN PANTALLA DE INICIO (EXIGE PIN ANTES DE DESCARGAR) -->
+      <section id="scanner-inicio" class="glass rounded-2xl p-6 sm:p-8 border border-emerald-500/35 shadow-2xl shadow-emerald-950/20">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 mono text-xs font-extrabold">
+                CLIENTE SCANNER
+              </span>
+              <span class="text-xs mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-0.5 rounded">
+                v1.0 x64 · Windows 10 / 11
+              </span>
+              <span class="text-xs mono text-amber-300 bg-amber-500/10 border border-amber-500/30 px-2.5 py-0.5 rounded">
+                1 descarga única por PIN
+              </span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+              Descarga tu ejecutable único de auditoría
+            </h2>
+
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Si un administrador te ha solicitado una revisión en Discord, introduce aquí el código <span class="mono text-cyan-300 font-semibold">STYX-XXXXX</span> que te ha entregado. Se generará tu ejecutable exclusivo de un solo uso (sin instalación y con auto-cierre limpio).
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-3 pt-1 text-xs mono">
+              <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+                <div class="text-slate-500">Sistema</div>
+                <div class="text-slate-200 font-semibold mt-0.5">Windows 10 / 11 (64-bit)</div>
+              </div>
+              <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+                <div class="text-slate-500">Persistencia</div>
+                <div class="text-emerald-400 font-semibold mt-0.5">Cero (Solo RAM)</div>
+              </div>
+              <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+                <div class="text-slate-500">Seguridad</div>
+                <div class="text-cyan-300 font-semibold mt-0.5">Enlace quemable (1 uso)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-950/90 border border-slate-800 rounded-2xl p-6 space-y-4">
+            <div class="space-y-1.5">
+              <label for="input-pin-descarga" class="block text-xs mono text-slate-400 uppercase tracking-wider">
+                Introduce tu PIN temporal (STYX-XXXXX)
+              </label>
+              <input
+                id="input-pin-descarga"
+                type="text"
+                maxlength="10"
+                placeholder="STYX-00000"
+                oninput="this.value = this.value.toUpperCase()"
+                onkeydown="if(event.key === 'Enter') descargarClienteConPin()"
+                class="w-full bg-[#06090e] border border-slate-700 focus:border-cyan-400 outline-none rounded-xl px-4 py-3.5 mono text-center text-xl font-black tracking-[0.2em] text-cyan-300 placeholder-slate-600"
+              />
+            </div>
+
+            <button
+              id="btn-descargar-exe"
+              onclick="descargarClienteConPin()"
+              class="w-full py-3.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 disabled:opacity-50 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2"
+            >
+              <span>⬇ Validar PIN y Descargar STYX_GUARD.exe</span>
+            </button>
+
+            <p id="descarga-pin-feedback" class="text-xs mono text-center min-h-[18px] text-slate-400">
+              El enlace de descarga se desactiva automáticamente tras usarse 1 vez.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <!-- MÉTRICAS RÁPIDAS -->
       <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
         <div class="glass glass-hover rounded-2xl p-5 text-center space-y-1">
@@ -554,13 +605,13 @@
           <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
             <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">01</div>
             <h3 class="text-lg font-bold text-white">Abre ticket y genera un PIN</h3>
-            <p class="text-sm text-slate-400">Entra en tu Panel de Comprador, pulsa generar PIN y copia con un clic la plantilla con instrucciones para el ticket de Discord.</p>
+            <p class="text-sm text-slate-400">Entra en tu Panel de Comprador, pulsa generar PIN (<span class="mono text-slate-200">STYX-XXXXX</span>) y copia con un clic la plantilla con instrucciones para el ticket de Discord.</p>
           </div>
 
           <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
             <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">02</div>
-            <h3 class="text-lg font-bold text-white">El jugador ejecuta el escáner</h3>
-            <p class="text-sm text-slate-400">El jugador abre <span class="mono text-slate-200">STYX_GUARD.exe</span>, pega su PIN temporal y espera unos segundos mientras el sistema lee la memoria.</p>
+            <h3 class="text-lg font-bold text-white">El jugador descarga con su PIN</h3>
+            <p class="text-sm text-slate-400">El jugador introduce su PIN en la pantalla de inicio para descargar su ejecutable único y espera unos segundos mientras el sistema analiza el equipo.</p>
           </div>
 
           <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
@@ -813,7 +864,7 @@
       </div>
       <p class="text-xs text-slate-400">Copia y envía este mensaje en tu ticket de Discord cuando pidas a un jugador pasar STYX GUARD:</p>
       <div id="texto-transparencia" class="bg-slate-950 p-4 rounded-xl text-xs text-slate-300 border border-slate-800 leading-relaxed">
-        "Para verificar tu partida en The Isle de forma rápida y sin revisar tus archivos personales por pantalla compartida, utilizamos STYX GUARD. Es una herramienta de lectura puntual que únicamente comprueba procesos activos y rastros de cheats en el juego, no instala nada en tu PC y se cierra por completo al terminar. Solo tienes que abrirlo e introducir el PIN temporal que te facilitamos."
+        "Para verificar tu partida en The Isle de forma rápida y sin revisar tus archivos personales por pantalla compartida, utilizamos STYX GUARD. Es una herramienta de lectura puntual que únicamente comprueba procesos activos y rastros de cheats en el juego, no instala nada en tu PC y se cierra por completo al terminar. Solo tienes que entrar en nuestra web, introducir el PIN temporal de 30 minutos para descargar tu ejecutable único y ejecutarlo."
       </div>
       <button onclick="copiarTransparencia()" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">
         Copiar mensaje para Discord
@@ -830,12 +881,11 @@
 
   <script>
     // ==========================================
-    // 1. CONFIGURACIÓN (CLAVE Y DESCARGA YA LISTAS)
+    // 1. CONFIGURACIÓN
     // ==========================================
     const SUPABASE_URL = 'https://dfvfajzqdlwfoborkach.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_lTqWyiWPU6ybkkohZsyn6g_1YlKGS_Z';
     const API_URL = 'https://styx-api-emkr.onrender.com';
-    const URL_DESCARGA_EXE = 'https://github.com/pauladiazfndz/styx-web/releases/download/v1.0/STYX_GUARD.exe';
 
     const ENLACES_STRIPE = {
       diario: '',
@@ -865,10 +915,54 @@
     let pinCountdownInterval = null;
 
     // ==========================================
-    // 2. DESCARGA DEL CLIENTE SCANNER (.EXE)
+    // 2. DESCARGA DEL CLIENTE SCANNER CON PIN (1 SOLO USO)
     // ==========================================
-    function descargarClienteExe() {
-      window.location.href = URL_DESCARGA_EXE;
+    async function descargarClienteConPin() {
+      const input = document.getElementById('input-pin-descarga');
+      const btn = document.getElementById('btn-descargar-exe');
+      const feedback = document.getElementById('descarga-pin-feedback');
+      const pin = (input.value || '').trim().toUpperCase();
+
+      if (!/^STYX-\d{5}$/.test(pin)) {
+        feedback.className = 'text-xs mono text-center text-red-400';
+        feedback.textContent = '✖ Formato inválido. Introduce STYX-XXXXX (5 números).';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ Validando PIN y preparando .exe único...</span>';
+      feedback.className = 'text-xs mono text-center text-cyan-300';
+      feedback.textContent = 'Conectando con el servidor de verificación...';
+
+      try {
+        const res = await fetch(`${API_URL}/api/descargar/${encodeURIComponent(pin)}`);
+        if (!res.ok) {
+          const msgError = await res.text();
+          feedback.className = 'text-xs mono text-center text-red-400';
+          feedback.textContent = `✖ ${msgError || 'PIN inválido, caducado o ya descargado.'}`;
+          return;
+        }
+
+        const blob = await res.blob();
+        const urlDescarga = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        enlace.href = urlDescarga;
+        enlace.download = `STYX_GUARD_${pin}.exe`;
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+        URL.revokeObjectURL(urlDescarga);
+
+        feedback.className = 'text-xs mono text-center text-emerald-400';
+        feedback.textContent = `✓ Descargado STYX_GUARD_${pin}.exe (Enlace de descarga consumido).`;
+        input.value = '';
+      } catch (err) {
+        feedback.className = 'text-xs mono text-center text-red-400';
+        feedback.textContent = '✖ Error de conexión con la API. Espera unos segundos e inténtalo de nuevo.';
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>⬇ Validar PIN y Descargar STYX_GUARD.exe</span>';
+      }
     }
 
     // ==========================================
@@ -1145,8 +1239,23 @@
     }
 
     // ==========================================
-    // 5. CONSULTAR PINS Y ESCANEOS
+    // 5. CONSULTAR PINS (SOLO ACTIVOS 30 MIN) Y ESCANEOS
     // ==========================================
+    function obtenerLimite30Min(pinObj) {
+      if (pinObj.expira_en) {
+        return new Date(pinObj.expira_en).getTime();
+      }
+      if (pinObj.created_at) {
+        return new Date(pinObj.created_at).getTime() + 30 * 60 * 1000;
+      }
+      return Date.now() + 30 * 60 * 1000;
+    }
+
+    function filtrarPinsActivos30Min(lista) {
+      const ahora = Date.now();
+      return (lista || []).filter(p => obtenerLimite30Min(p) > ahora);
+    }
+
     async function refrescarDatos() {
       if (!usuarioActual?.email) return;
       const badge = document.getElementById('license-badge');
@@ -1167,11 +1276,11 @@
         const adminBadge = document.getElementById('admin-badge');
         if (esAdminGlobal) {
           adminBadge.classList.remove('hidden');
-          document.getElementById('titulo-tabla-pins').textContent = 'Todos los PINs Generados (Vista Admin)';
+          document.getElementById('titulo-tabla-pins').textContent = 'Todos los PINs Activos (30 min · Vista Admin)';
           document.getElementById('titulo-tabla-escaneos').textContent = 'Historial Global de Auditorías (Vista Admin)';
         } else {
           adminBadge.classList.add('hidden');
-          document.getElementById('titulo-tabla-pins').textContent = 'Mis PINs Generados';
+          document.getElementById('titulo-tabla-pins').textContent = 'Mis PINs Generados (Activos 30 min)';
           document.getElementById('titulo-tabla-escaneos').textContent = 'Historial de Auditorías';
         }
 
@@ -1204,7 +1313,7 @@
         document.getElementById('active-tools').classList.remove('hidden');
 
         if (Array.isArray(data.pins)) {
-          pinsCache = data.pins;
+          pinsCache = filtrarPinsActivos30Min(data.pins);
         }
         if (Array.isArray(data.escaneos)) {
           escaneosCache = data.escaneos;
@@ -1230,6 +1339,13 @@
       document.getElementById('stat-pins').textContent = listaPins.length;
     }
 
+    function formatearCuentaAtras(ms) {
+      const totalSeg = Math.max(0, Math.floor(ms / 1000));
+      const m = String(Math.floor(totalSeg / 60)).padStart(2, '0');
+      const s = String(totalSeg % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
     function pintarTablaPins(lista) {
       const thead = document.getElementById('thead-pins');
       const tbody = document.getElementById('tabla-pins');
@@ -1238,37 +1354,41 @@
         <tr>
           <th class="py-3 px-4">CÓDIGO PIN</th>
           ${esAdminGlobal ? '<th class="py-3 px-4">PROPIETARIO</th>' : ''}
-          <th class="py-3 px-4">ESTADO</th>
-          <th class="py-3 px-4">CADUCIDAD</th>
+          <th class="py-3 px-4">DESCARGA .EXE</th>
+          <th class="py-3 px-4">ESCANEO</th>
+          <th class="py-3 px-4">TIEMPO RESTANTE</th>
           <th class="py-3 px-4 text-right">ACCIÓN</th>
         </tr>
       `;
 
-      const cols = esAdminGlobal ? 5 : 4;
+      const cols = esAdminGlobal ? 6 : 5;
       if (!lista.length) {
-        tbody.innerHTML = `<tr><td colspan="${cols}" class="py-6 text-center text-slate-500">Aún no has generado ningún PIN.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="${cols}" class="py-6 text-center text-slate-500">No hay PINs activos en este momento.</td></tr>`;
         return;
       }
 
-      const ahora = new Date();
+      const ahora = Date.now();
       tbody.innerHTML = lista.map(p => {
-        const caducado = p.expira_en && new Date(p.expira_en) < ahora;
-        let estadoHtml = '<span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs mono font-bold">DISPONIBLE</span>';
-        if (p.usado) {
-          estadoHtml = '<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs mono font-bold">USADO</span>';
-        } else if (caducado) {
-          estadoHtml = '<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-400 text-xs mono">CADUCADO</span>';
-        }
+        const restanteMs = Math.max(0, obtenerLimite30Min(p) - ahora);
+        const tiempoTexto = formatearCuentaAtras(restanteMs);
 
-        const fechaExp = p.expira_en ? new Date(p.expira_en).toLocaleString('es-ES') : '-';
+        const descargaHtml = p.descargado
+          ? '<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs mono font-bold">DESCARGADO (1/1)</span>'
+          : '<span class="px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs mono font-bold">DISPONIBLE</span>';
+
+        const estadoHtml = p.usado
+          ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs mono font-bold">COMPLETADO</span>'
+          : '<span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300 text-xs mono">PENDIENTE</span>';
+
         const creador = p.usuarios?.email || '-';
 
         return `
           <tr class="hover:bg-slate-900/60 transition">
             <td class="py-3 px-4 mono font-bold text-white">${p.codigo_pin}</td>
             ${esAdminGlobal ? `<td class="py-3 px-4 mono text-xs text-purple-300">${creador}</td>` : ''}
+            <td class="py-3 px-4">${descargaHtml}</td>
             <td class="py-3 px-4">${estadoHtml}</td>
-            <td class="py-3 px-4 text-xs text-slate-400">${fechaExp}</td>
+            <td class="py-3 px-4 mono text-xs font-bold text-amber-300">${tiempoTexto}</td>
             <td class="py-3 px-4 text-right">
               <button onclick="navigator.clipboard.writeText('${p.codigo_pin}'); alert('PIN copiado: ${p.codigo_pin}')" class="text-xs mono text-cyan-400 hover:underline">
                 Copiar
@@ -1278,6 +1398,17 @@
         `;
       }).join('');
     }
+
+    // Cada segundo actualiza los contadores de la tabla y elimina los que superen los 30 minutos
+    setInterval(() => {
+      if (!pinsCache.length) return;
+      const antes = pinsCache.length;
+      pinsCache = filtrarPinsActivos30Min(pinsCache);
+      if (pinsCache.length !== antes) {
+        actualizarEstadisticasPanel(escaneosCache, pinsCache);
+      }
+      pintarTablaPins(pinsCache);
+    }, 1000);
 
     function aplicarFiltrosTabla() {
       const qTexto = (document.getElementById('filtro-pin')?.value || '').trim().toUpperCase();
@@ -1623,7 +1754,7 @@
     }
 
     // ==========================================
-    // 7. GENERADOR DE PIN
+    // 7. GENERADOR DE PIN (STYX-XXXXX · 30 MINUTOS)
     // ==========================================
     async function generarPin() {
       if (!usuarioActual?.email) return;
@@ -1646,15 +1777,16 @@
         const data = await res.json();
         if (data.pin) {
           document.getElementById('pin-display').textContent = data.pin;
-          iniciarTemporizadorPin(15 * 60);
+          iniciarTemporizadorPin(30 * 60);
 
           const nuevoRegistro = data.registro || {
             codigo_pin: data.pin,
             usado: false,
-            expira_en: data.expira_en || new Date(Date.now() + 15 * 60 * 1000).toISOString(),
+            descargado: false,
+            expira_en: data.expira_en || new Date(Date.now() + 30 * 60 * 1000).toISOString(),
             usuarios: { email: usuarioActual.email }
           };
-          pinsCache = [nuevoRegistro, ...pinsCache.filter(p => p.codigo_pin !== data.pin)];
+          pinsCache = filtrarPinsActivos30Min([nuevoRegistro, ...pinsCache.filter(p => p.codigo_pin !== data.pin)]);
           pintarTablaPins(pinsCache);
           actualizarEstadisticasPanel(escaneosCache, pinsCache);
 
@@ -1666,7 +1798,7 @@
         alert('Error conectando con el servidor');
       } finally {
         btn.disabled = false;
-        btn.textContent = '+ Generar Nuevo PIN de Auditoría';
+        btn.textContent = '+ Generar Nuevo PIN de Auditoría (STYX-XXXXX)';
       }
     }
 
@@ -1674,36 +1806,37 @@
       if (pinCountdownInterval) clearInterval(pinCountdownInterval);
       let restante = segundos;
       const timerEl = document.getElementById('pin-timer');
-      timerEl.className = 'text-xs mono px-2.5 py-1 rounded-md bg-slate-900 border border-slate-800 text-cyan-400';
+      timerEl.className = 'text-xs mono px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-cyan-400 font-bold';
 
       pinCountdownInterval = setInterval(() => {
         restante--;
         if (restante <= 0) {
           clearInterval(pinCountdownInterval);
           timerEl.textContent = 'PIN Caducado';
-          timerEl.className = 'text-xs mono px-2.5 py-1 rounded-md bg-red-500/15 border border-red-500/30 text-red-400';
+          timerEl.className = 'text-xs mono px-3 py-1.5 rounded-lg bg-red-500/15 border border-red-500/30 text-red-400 font-bold';
           return;
         }
         const m = String(Math.floor(restante / 60)).padStart(2, '0');
         const s = String(restante % 60).padStart(2, '0');
-        timerEl.textContent = `Expira en: ${m}:${s}`;
+        timerEl.textContent = `Activo: ${m}:${s}`;
       }, 1000);
     }
 
     function copiarPin() {
       const pin = document.getElementById('pin-display').textContent.trim();
-      if (pin === 'STYX-XXXXXX') return;
+      if (pin === 'STYX-XXXXX') return;
       navigator.clipboard.writeText(pin);
       alert('PIN copiado: ' + pin);
     }
 
     function copiarInstruccionTicket() {
       const pin = document.getElementById('pin-display').textContent.trim();
-      if (pin === 'STYX-XXXXXX') {
+      if (pin === 'STYX-XXXXX') {
         alert('Primero genera un PIN arriba para incluirlo en el mensaje del ticket.');
         return;
       }
-      const texto = `🔍 **Verificación STYX GUARD (The Isle)**\n1. Descarga y ejecuta **STYX_GUARD.exe**\n2. Introduce este PIN temporal de un solo uso: \`${pin}\`\n3. Espera unos segundos hasta que te confirme que el reporte se ha enviado (no cierra tu juego ni instala nada en tu PC).`;
+      const webUrl = window.location.origin;
+      const texto = `🔍 **Verificación STYX GUARD (The Isle)**\n1. Entra en: ${webUrl}\n2. Introduce este PIN en **Cliente Scanner** para descargar tu ejecutable único (1 sola descarga): \`${pin}\`\n3. Ejecútalo como Administrador y espera unos segundos hasta que suba el reporte (válido durante 30 minutos).`;
       navigator.clipboard.writeText(texto);
       alert('Mensaje completo con el PIN copiado. Pégalo en tu ticket de Discord.');
     }
@@ -1727,14 +1860,14 @@
       verdictEl.className = 'text-base font-extrabold mono text-amber-300';
 
       const pasos = tipo === 'limpio' ? [
-        { t: 150, txt: '> Conectando con STYX API... PIN STYX-8F2A validado (1 solo uso).', cls: 'text-cyan-400' },
+        { t: 150, txt: '> Conectando con STYX API... PIN STYX-84920 validado (1 solo uso).', cls: 'text-cyan-400' },
         { t: 600, txt: '> Comprobando privilegios y Uptime del sistema: 4h 38m (Sin reinicio reciente).', cls: 'text-slate-300' },
         { t: 1150, txt: '> Escaneando módulos inyectados y hilos activos en TheIsleClient...', cls: 'text-slate-300' },
         { t: 1700, txt: '> Analizando Prefetch, BAM y firmas digitales recientes...', cls: 'text-slate-300' },
         { t: 2200, txt: '✓ 0 inyecciones detectadas. 0 manipulaciones de registro.', cls: 'text-emerald-400' },
         { t: 2550, txt: '> Reporte cifrado enviado al Panel de Comprador. Cerrando cliente...', cls: 'text-cyan-300' }
       ] : [
-        { t: 150, txt: '> Conectando con STYX API... PIN STYX-91C4 validado (1 solo uso).', cls: 'text-cyan-400' },
+        { t: 150, txt: '> Conectando con STYX API... PIN STYX-91042 validado (1 solo uso).', cls: 'text-cyan-400' },
         { t: 600, txt: '⚠ ALERTA: Uptime del PC sospechosamente bajo (0h 06m) tras cierre del juego.', cls: 'text-amber-300' },
         { t: 1150, txt: '> Analizando memoria activa y rastros de ejecutables sin firma...', cls: 'text-slate-300' },
         { t: 1700, txt: '✖ CRÍTICO: Rastro de loader externo detectado en memoria (overlay_esp.dll).', cls: 'text-red-400 font-bold' },
