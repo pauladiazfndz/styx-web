@@ -186,8 +186,8 @@
             <div class="flex items-center gap-2.5">
               <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 mono text-xs font-bold flex items-center justify-center">01</span>
               <div>
-                <h3 class="font-bold text-white text-lg">Generador de PIN de Un Solo Uso</h3>
-                <p class="text-xs text-slate-400">El jugador deberá introducir este código en la pantalla de inicio para descargar su ejecutable único y ejecutarlo.</p>
+                <h3 class="font-bold text-white text-lg">Generador de PIN y Enlace Único (.EXE)</h3>
+                <p class="text-xs text-slate-400">Al copiar el enlace, el jugador descargará directamente su ejecutable único (1 sola descarga, válido 30 minutos).</p>
               </div>
             </div>
             <span id="pin-timer" class="text-xs mono px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-cyan-400 font-bold">
@@ -200,8 +200,8 @@
               STYX-XXXXX
             </div>
             <div class="flex items-center gap-2 w-full sm:w-auto">
-              <button onclick="copiarPin()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs mono font-semibold text-white transition">
-                Copiar PIN
+              <button onclick="copiarEnlaceDescarga()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs mono font-semibold text-white transition">
+                Copiar Enlace .EXE
               </button>
               <button onclick="copiarInstruccionTicket()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/40 text-xs mono font-semibold text-indigo-300 transition">
                 Copiar Ticket Discord
@@ -210,7 +210,7 @@
           </div>
 
           <button id="btn-generar-pin" onclick="generarPin()" class="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-extrabold text-sm transition shadow-lg shadow-cyan-500/20">
-            + Generar Nuevo PIN de Auditoría (STYX-XXXXX)
+            + Generar Nuevo PIN y Enlace de Descarga (STYX-XXXXX)
           </button>
         </div>
 
@@ -221,7 +221,7 @@
               <span class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 mono text-xs font-bold flex items-center justify-center">02</span>
               <div>
                 <h3 id="titulo-tabla-pins" class="font-bold text-white text-lg">Mis PINs Generados (Activos 30 min)</h3>
-                <p class="text-xs text-slate-400">Cada PIN permanece visible durante 30 minutos desde su creación y desaparece al cumplirse el tiempo.</p>
+                <p class="text-xs text-slate-400">Pulsa «Copiar Enlace» para copiar el link único de descarga del .exe asociado a ese PIN.</p>
               </div>
             </div>
             <button onclick="refrescarDatos()" class="text-xs mono text-cyan-400 hover:underline">↻ Sincronizar</button>
@@ -523,7 +523,7 @@
             </h2>
 
             <p class="text-sm text-slate-400 leading-relaxed">
-              Si un administrador te ha solicitado una revisión en Discord, introduce aquí el código <span class="mono text-cyan-300 font-semibold">STYX-XXXXX</span> que te ha entregado. Se generará tu ejecutable exclusivo de un solo uso (sin instalación y con auto-cierre limpio).
+              Si un administrador te ha solicitado una revisión en Discord, introduce aquí el código <span class="mono text-cyan-300 font-semibold">STYX-XXXXX</span> que te ha entregado (o abre directamente el enlace único que te pasaron). Se descargará tu ejecutable exclusivo de un solo uso sin instalación.
             </p>
 
             <div class="grid sm:grid-cols-3 gap-3 pt-1 text-xs mono">
@@ -605,13 +605,13 @@
           <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
             <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">01</div>
             <h3 class="text-lg font-bold text-white">Abre ticket y genera un PIN</h3>
-            <p class="text-sm text-slate-400">Entra en tu Panel de Comprador, pulsa generar PIN (<span class="mono text-slate-200">STYX-XXXXX</span>) y copia con un clic la plantilla con instrucciones para el ticket de Discord.</p>
+            <p class="text-sm text-slate-400">Entra en tu Panel de Comprador, pulsa generar PIN (<span class="mono text-slate-200">STYX-XXXXX</span>) y copia el enlace único de descarga para el ticket de Discord.</p>
           </div>
 
           <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
             <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 mono font-extrabold flex items-center justify-center">02</div>
-            <h3 class="text-lg font-bold text-white">El jugador descarga con su PIN</h3>
-            <p class="text-sm text-slate-400">El jugador introduce su PIN en la pantalla de inicio para descargar su ejecutable único y espera unos segundos mientras el sistema analiza el equipo.</p>
+            <h3 class="text-lg font-bold text-white">El jugador descarga su .EXE único</h3>
+            <p class="text-sm text-slate-400">Al abrir el enlace (o introducir su PIN en inicio), descarga su ejecutable único y espera unos segundos mientras el sistema analiza el equipo.</p>
           </div>
 
           <div class="glass glass-hover rounded-2xl p-6 space-y-3 relative">
@@ -864,7 +864,7 @@
       </div>
       <p class="text-xs text-slate-400">Copia y envía este mensaje en tu ticket de Discord cuando pidas a un jugador pasar STYX GUARD:</p>
       <div id="texto-transparencia" class="bg-slate-950 p-4 rounded-xl text-xs text-slate-300 border border-slate-800 leading-relaxed">
-        "Para verificar tu partida en The Isle de forma rápida y sin revisar tus archivos personales por pantalla compartida, utilizamos STYX GUARD. Es una herramienta de lectura puntual que únicamente comprueba procesos activos y rastros de cheats en el juego, no instala nada en tu PC y se cierra por completo al terminar. Solo tienes que entrar en nuestra web, introducir el PIN temporal de 30 minutos para descargar tu ejecutable único y ejecutarlo."
+        "Para verificar tu partida en The Isle de forma rápida y sin revisar tus archivos personales por pantalla compartida, utilizamos STYX GUARD. Es una herramienta de lectura puntual que únicamente comprueba procesos activos y rastros de cheats en el juego, no instala nada en tu PC y se cierra por completo al terminar. Solo tienes que abrir el enlace único que te facilitamos para descargar tu ejecutable e introducir tu PIN."
       </div>
       <button onclick="copiarTransparencia()" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm">
         Copiar mensaje para Discord
@@ -914,6 +914,10 @@
     let modoAuthActual = 'login';
     let pinCountdownInterval = null;
 
+    function obtenerUrlDescargaPorPin(pin) {
+      return `${API_URL}/api/descargar/${encodeURIComponent(String(pin || '').trim().toUpperCase())}`;
+    }
+
     // ==========================================
     // 2. DESCARGA DEL CLIENTE SCANNER CON PIN (1 SOLO USO)
     // ==========================================
@@ -935,7 +939,7 @@
       feedback.textContent = 'Conectando con el servidor de verificación...';
 
       try {
-        const res = await fetch(`${API_URL}/api/descargar/${encodeURIComponent(pin)}`);
+        const res = await fetch(obtenerUrlDescargaPorPin(pin));
         if (!res.ok) {
           const msgError = await res.text();
           feedback.className = 'text-xs mono text-center text-red-400';
@@ -1357,7 +1361,7 @@
           <th class="py-3 px-4">DESCARGA .EXE</th>
           <th class="py-3 px-4">ESCANEO</th>
           <th class="py-3 px-4">TIEMPO RESTANTE</th>
-          <th class="py-3 px-4 text-right">ACCIÓN</th>
+          <th class="py-3 px-4 text-right">ENLACE ÚNICO</th>
         </tr>
       `;
 
@@ -1390,8 +1394,8 @@
             <td class="py-3 px-4">${estadoHtml}</td>
             <td class="py-3 px-4 mono text-xs font-bold text-amber-300">${tiempoTexto}</td>
             <td class="py-3 px-4 text-right">
-              <button onclick="navigator.clipboard.writeText('${p.codigo_pin}'); alert('PIN copiado: ${p.codigo_pin}')" class="text-xs mono text-cyan-400 hover:underline">
-                Copiar
+              <button onclick="copiarEnlacePin('${p.codigo_pin}')" class="px-3 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-400 hover:text-slate-950 border border-cyan-500/40 text-xs mono font-bold text-cyan-300 transition">
+                🔗 Copiar Enlace
               </button>
             </td>
           </tr>
@@ -1754,7 +1758,7 @@
     }
 
     // ==========================================
-    // 7. GENERADOR DE PIN (STYX-XXXXX · 30 MINUTOS)
+    // 7. GENERADOR DE PIN Y COPIA DE ENLACE DE DESCARGA
     // ==========================================
     async function generarPin() {
       if (!usuarioActual?.email) return;
@@ -1798,7 +1802,7 @@
         alert('Error conectando con el servidor');
       } finally {
         btn.disabled = false;
-        btn.textContent = '+ Generar Nuevo PIN de Auditoría (STYX-XXXXX)';
+        btn.textContent = '+ Generar Nuevo PIN y Enlace de Descarga (STYX-XXXXX)';
       }
     }
 
@@ -1822,11 +1826,19 @@
       }, 1000);
     }
 
-    function copiarPin() {
+    function copiarEnlacePin(pin) {
+      const url = obtenerUrlDescargaPorPin(pin);
+      navigator.clipboard.writeText(url);
+      alert(`Enlace único para descargar el .exe copiado:\n${url}`);
+    }
+
+    function copiarEnlaceDescarga() {
       const pin = document.getElementById('pin-display').textContent.trim();
-      if (pin === 'STYX-XXXXX') return;
-      navigator.clipboard.writeText(pin);
-      alert('PIN copiado: ' + pin);
+      if (pin === 'STYX-XXXXX') {
+        alert('Primero genera un PIN arriba para obtener su enlace de descarga.');
+        return;
+      }
+      copiarEnlacePin(pin);
     }
 
     function copiarInstruccionTicket() {
@@ -1835,10 +1847,10 @@
         alert('Primero genera un PIN arriba para incluirlo en el mensaje del ticket.');
         return;
       }
-      const webUrl = window.location.origin;
-      const texto = `🔍 **Verificación STYX GUARD (The Isle)**\n1. Entra en: ${webUrl}\n2. Introduce este PIN en **Cliente Scanner** para descargar tu ejecutable único (1 sola descarga): \`${pin}\`\n3. Ejecútalo como Administrador y espera unos segundos hasta que suba el reporte (válido durante 30 minutos).`;
+      const urlDescarga = obtenerUrlDescargaPorPin(pin);
+      const texto = `🔍 **Verificación STYX GUARD (The Isle)**\n1. Descarga tu ejecutable único desde este enlace (1 sola descarga): ${urlDescarga}\n2. Ejecútalo como Administrador y espera unos segundos hasta que suba el reporte.\n🔑 **PIN asignado:** \`${pin}\` (válido durante 30 minutos)`;
       navigator.clipboard.writeText(texto);
-      alert('Mensaje completo con el PIN copiado. Pégalo en tu ticket de Discord.');
+      alert('Ticket de Discord con el enlace único de descarga copiado.');
     }
 
     // ==========================================
