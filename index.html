@@ -905,7 +905,14 @@
       anual: { nombre: 'STYX GUARD — Anual', duracion: '365 Días de acceso', precio: '119,99 €' }
     };
 
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: {
+        detectSessionInUrl: true,
+        persistSession: true,
+        autoRefreshToken: true
+      }
+    });
+
     let usuarioActual = null;
     let sessionTokenActual = null;
     let esAdminGlobal = false;
@@ -915,6 +922,20 @@
     let demoTimers = [];
     let modoAuthActual = 'login';
     let pinCountdownInterval = null;
+
+    function obtenerUrlActualLimpia() {
+      return window.location.origin + window.location.pathname;
+    }
+
+    function obtenerDiscordIdUsuario(user) {
+      if (!user) return null;
+      const identidad = Array.isArray(user.identities)
+        ? user.identities.find(i => i.provider === 'discord')
+        : null;
+      const rawId = identidad?.id || user.user_metadata?.provider_id || user.user_metadata?.sub || '';
+      const limpio = String(rawId).replace(/[<@!>]/g, '').trim();
+      return /^\d{17,20}$/.test(limpio) ? limpio : null;
+    }
 
     function obtenerUrlDescargaPorPin(pin) {
       return `${API_URL}/api/descargar/${encodeURIComponent(String(pin || '').trim().toUpperCase())}`;
@@ -1067,7 +1088,10 @@
     async function loginConDiscord() {
       const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: 'discord',
-        options: { redirectTo: window.location.origin }
+        options: {
+          redirectTo: obtenerUrlActualLimpia(),
+          scopes: 'identify email'
+        }
       });
       if (error) alert('Error al conectar con Discord: ' + error.message);
     }
@@ -1095,20 +1119,53 @@
     async function cerrarSesion() {
       localStorage.removeItem('styx_checkout_auto');
       await supabaseClient.auth.signOut();
-      window.location.reload();
+      window.location.href = obtenerUrlActualLimpia();
+    }
+
+    function activarSesionUsuario(session) {
+      if (!session?.user) return;
+      const mismoUsuario = usuarioActual?.id === session.user.id && sessionTokenActual === session.access_token;
+      usuarioActual = session.user;
+      sessionTokenActual = session.access_token;
+      cerrarModalAuth();
+      if (!mismoUsuario) {
+        renderizarPanelComprador(session.user);
+      }
     }
 
     supabaseClient.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
-        usuarioActual = session.user;
-        sessionTokenActual = session.access_token;
-        renderizarPanelComprador(session.user);
+        activarSesionUsuario(session);
       }
     });
 
+    async function inicializarSesion() {
+      const params = new URLSearchParams(window.location.search);
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const errorOAuth = params.get('error_description') || hashParams.get('error_description') || params.get('error') || hashParams.get('error');
+
+      if (errorOAuth) {
+        window.history.replaceState({}, document.title, obtenerUrlActualLimpia());
+        abrirModalAuth();
+        const feedback = document.getElementById('auth-feedback');
+        feedback.textContent = 'Error al iniciar sesión con Discord: ' + decodeURIComponent(errorOAuth.replace(/\+/g, ' '));
+        feedback.className = 'text-xs p-3 rounded-xl border bg-red-500/10 border-red-500/30 text-red-300';
+        feedback.classList.remove('hidden');
+        return;
+      }
+
+      const { data: { session } } = await supabaseClient.auth.getSession();
+      if (session?.user) {
+        if (window.location.search.includes('code=') || window.location.hash.includes('access_token=')) {
+          window.history.replaceState({}, document.title, obtenerUrlActualLimpia());
+        }
+        activarSesionUsuario(session);
+      }
+    }
+
     async function renderizarPanelComprador(user) {
-      const email = user.email;
-      const nombre = user.user_metadata?.full_name || user.user_metadata?.name || email.split('@')[0];
+      const email = user.email || `${user.id}@discord.local`;
+      const nombre = user.user_metadata?.full_name || user.user_metadata?.name || user.user_metadata?.custom_claims?.global_name || email.split('@')[0];
       const avatar = user.user_metadata?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(nombre)}&background=0e7490&color=fff&bold=true`;
 
       const lockIcon = document.getElementById('nav-lock-icon');
@@ -1800,7 +1857,7 @@
     // 7. GENERADOR DE PIN Y COPIA DE ENLACE DE DESCARGA
     // ==========================================
     async function generarPin() {
-      if (!usuarioActual?.email) return;
+      if (!usuarioActual) return;
       const btn = document.getElementById('btn-generar-pin');
       btn.disabled = true;
       btn.textContent = 'Generando código único...';
@@ -1808,6 +1865,7 @@
       try {
         const { data: { session } } = await supabaseClient.auth.getSession();
         const token = session?.access_token || sessionTokenActual;
+        const discordId = obtenerDiscordIdUsuario(usuarioActual);
 
         const res = await fetch(`${API_URL}/api/pins/generar`, {
           method: 'POST',
@@ -1815,7 +1873,11 @@
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${token}`
           },
-          body: JSON.stringify({ email: usuarioActual.email })
+          body: JSON.stringify({
+            email: usuarioActual.email,
+            discord_user_id: discordId,
+            staff_discord_id: discordId
+          })
         });
         const data = await res.json();
         if (data.pin) {
@@ -2034,6 +2096,7 @@
     cambiarModulo('ram');
     actualizarBadgeCarrito();
     actualizarEstadoBotonesNav('home');
+    inicializarSesion();
   </script>
 </body>
 </html>
